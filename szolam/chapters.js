@@ -68,6 +68,176 @@ function rulesForChange(){
  for(let i=0;i<36;i+=3)rows.push(decks[3].slice(i,i+3).map(x=>x.join('<br>')))
  return rows
 }
+const articleGroups = [
+  {
+    "title": "A, az  •  Határozott névelő",
+    "info": "Mindketten tudjuk, melyik állatról vagy emberről van szó. Válaszd ki a főnevet, majd keresd meg a kérdést. A négy sor ugyanarról szól.",
+    "sections": [
+      {
+        "label": "Hímnem • Hund = kutya | der → den → dem → des",
+        "rows": [
+          ["der", "Ki jön?", "Der Hund kommt.", "A kutya jön.", "dér"],
+          ["den", "Kit látok?", "Ich sehe den Hund.", "Látom a kutyát.", "dén"],
+          ["dem", "Kinek segítek?", "Ich helfe dem Hund.", "Segítek a kutyának.", "dém"],
+          ["des", "Kinek a fotója?", "Das ist das Foto des Hundes.", "Ez a kutya fotója.", "desz"]
+        ]
+      },
+      {
+        "label": "Nőnem • Katze = macska | die → die → der → der",
+        "rows": [
+          ["die", "Ki jön?", "Die Katze kommt.", "A macska jön.", "dí"],
+          ["die", "Kit látok?", "Ich sehe die Katze.", "Látom a macskát.", "dí"],
+          ["der", "Kinek segítek?", "Ich helfe der Katze.", "Segítek a macskának.", "dér"],
+          ["der", "Kinek a fotója?", "Das ist das Foto der Katze.", "Ez a macska fotója.", "dér"]
+        ]
+      },
+      {
+        "label": "Semlegesnem • Kind = gyerek | das → das → dem → des",
+        "rows": [
+          ["das", "Ki jön?", "Das Kind kommt.", "A gyerek jön.", "dasz"],
+          ["das", "Kit látok?", "Ich sehe das Kind.", "Látom a gyereket.", "dasz"],
+          ["dem", "Kinek segítek?", "Ich helfe dem Kind.", "Segítek a gyereknek.", "dém"],
+          ["des", "Kinek a fotója?", "Das ist das Foto des Kindes.", "Ez a gyerek fotója.", "desz"]
+        ]
+      },
+      {
+        "label": "Többes szám • Hunde = kutyák | die → die → den → der",
+        "rows": [
+          ["die", "Kik jönnek?", "Die Hunde kommen.", "A kutyák jönnek.", "dí"],
+          ["die", "Kiket látok?", "Ich sehe die Hunde.", "Látom a kutyákat.", "dí"],
+          ["den", "Kiknek segítek?", "Ich helfe den Hunden.", "Segítek a kutyáknak.", "dén"],
+          ["der", "Kiknek a fotója?", "Das ist das Foto der Hunde.", "Ez a kutyák fotója.", "dér"]
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Egy  •  Határozatlan névelő",
+    "info": "Most említek először egy kutyát. Még nem tudod, melyiket. Többes számban az „egy” kimarad. Hunde kommen. = Kutyák jönnek.",
+    "sections": [
+      {
+        "label": "Hímnem • Hund = kutya | ein → einen → einem → eines",
+        "rows": [
+          ["ein", "Ki jön?", "Ein Hund kommt.", "Egy kutya jön.", "ájn"],
+          ["einen", "Kit látok?", "Ich sehe einen Hund.", "Látok egy kutyát.", "ájnen"],
+          ["einem", "Kinek segítek?", "Ich helfe einem Hund.", "Segítek egy kutyának.", "ájnem"],
+          ["eines", "Kinek a fotója?", "Das ist das Foto eines Hundes.", "Ez egy kutya fotója.", "ájnesz"]
+        ]
+      },
+      {
+        "label": "Nőnem • Katze = macska | eine → eine → einer → einer",
+        "rows": [
+          ["eine", "Ki jön?", "Eine Katze kommt.", "Egy macska jön.", "ájne"],
+          ["eine", "Kit látok?", "Ich sehe eine Katze.", "Látok egy macskát.", "ájne"],
+          ["einer", "Kinek segítek?", "Ich helfe einer Katze.", "Segítek egy macskának.", "ájner"],
+          ["einer", "Kinek a fotója?", "Das ist das Foto einer Katze.", "Ez egy macska fotója.", "ájner"]
+        ]
+      },
+      {
+        "label": "Semlegesnem • Kind = gyerek | ein → ein → einem → eines",
+        "rows": [
+          ["ein", "Ki jön?", "Ein Kind kommt.", "Egy gyerek jön.", "ájn"],
+          ["ein", "Kit látok?", "Ich sehe ein Kind.", "Látok egy gyereket.", "ájn"],
+          ["einem", "Kinek segítek?", "Ich helfe einem Kind.", "Segítek egy gyereknek.", "ájnem"],
+          ["eines", "Kinek a fotója?", "Das ist das Foto eines Kindes.", "Ez egy gyerek fotója.", "ájnesz"]
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Az én…  •  Birtokos névelő",
+    "info": "Magyarul a szó végén jelölöm, hogy az enyém (kutyám). Németül elé teszem a mein megfelelő alakját (mein Hund).",
+    "sections": [
+      {
+        "label": "Hímnem • Hund = kutya | mein → meinen → meinem → meines",
+        "rows": [
+          ["mein", "Ki jön?", "Mein Hund kommt.", "A kutyám jön.", "májn"],
+          ["meinen", "Kit látok?", "Ich sehe meinen Hund.", "Látom a kutyámat.", "májnen"],
+          ["meinem", "Kinek segítek?", "Ich helfe meinem Hund.", "Segítek a kutyámnak.", "májnem"],
+          ["meines", "Kinek a fotója?", "Das ist das Foto meines Hundes.", "Ez a kutyám fotója.", "májnesz"]
+        ]
+      },
+      {
+        "label": "Nőnem • Katze = macska | meine → meine → meiner → meiner",
+        "rows": [
+          ["meine", "Ki jön?", "Meine Katze kommt.", "A macskám jön.", "májne"],
+          ["meine", "Kit látok?", "Ich sehe meine Katze.", "Látom a macskámat.", "májne"],
+          ["meiner", "Kinek segítek?", "Ich helfe meiner Katze.", "Segítek a macskámnak.", "májner"],
+          ["meiner", "Kinek a fotója?", "Das ist das Foto meiner Katze.", "Ez a macskám fotója.", "májner"]
+        ]
+      },
+      {
+        "label": "Semlegesnem • Kind = gyerek | mein → mein → meinem → meines",
+        "rows": [
+          ["mein", "Ki jön?", "Mein Kind kommt.", "A gyerekem jön.", "májn"],
+          ["mein", "Kit látok?", "Ich sehe mein Kind.", "Látom a gyerekemet.", "májn"],
+          ["meinem", "Kinek segítek?", "Ich helfe meinem Kind.", "Segítek a gyerekemnek.", "májnem"],
+          ["meines", "Kinek a fotója?", "Das ist das Foto meines Kindes.", "Ez a gyerekem fotója.", "májnesz"]
+        ]
+      },
+      {
+        "label": "Többes szám • Hunde = kutyák | meine → meine → meinen → meiner",
+        "rows": [
+          ["meine", "Kik jönnek?", "Meine Hunde kommen.", "A kutyáim jönnek.", "májne"],
+          ["meine", "Kiket látok?", "Ich sehe meine Hunde.", "Látom a kutyáimat.", "májne"],
+          ["meinen", "Kiknek segítek?", "Ich helfe meinen Hunden.", "Segítek a kutyáimnak.", "májnen"],
+          ["meiner", "Kiknek a fotója?", "Das ist das Foto meiner Hunde.", "Ez a kutyáim fotója.", "májner"]
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Más birtokosok  •  a te, az ő, az Ön vagy az Önök",
+    "info": "Először azt nézd, kié az állat. Ez adja a szó elejét. A végződést ugyanúgy választod ki, mint a mein esetében.",
+    "sections": [
+      {
+        "label": "A te állatod • dein Hund és deine Katze",
+        "rows": [
+          ["dein", "Ki jön?", "Dein Hund kommt.", "A kutyád jön.", "dájn"],
+          ["deinen", "Kit látok?", "Ich sehe deinen Hund.", "Látom a kutyádat.", "dájnen"],
+          ["deine", "Kit látok?", "Ich sehe deine Katze.", "Látom a macskádat.", "dájne"]
+        ]
+      },
+      {
+        "label": "Az ő állata • sein Hund és seine Katze",
+        "rows": [
+          ["sein", "Ki jön?", "Sein Hund kommt.", "A kutyája jön.", "zájn"],
+          ["seinen", "Kit látok?", "Ich sehe seinen Hund.", "Látom a kutyáját.", "zájnen"],
+          ["seine", "Kit látok?", "Ich sehe seine Katze.", "Látom a macskáját.", "zájne"]
+        ]
+      },
+      {
+        "label": "Az Ön vagy az Önök állata • Ihr Hund és Ihre Katze",
+        "rows": [
+          ["Ihr", "Ki jön?", "Ihr Hund kommt.", "Az Ön kutyája jön.", "ír"],
+          ["Ihren", "Kit látok?", "Ich sehe Ihren Hund.", "Látom az Ön kutyáját.", "íren"],
+          ["Ihre", "Kit látok?", "Ich sehe Ihre Katze.", "Látom az Ön macskáját.", "íre"]
+        ]
+      }
+    ]
+  }
+]
+
+function articleGuide(query) {
+ const key = query.trim().toLowerCase()
+ const open = key ? ' open' : ''
+ const colors = ['#e3efff', '#dcf6ec', '#eee7ff', '#fff0d6']
+ const groups = articleGroups.map(({title, info, sections}, i) => {
+   const content = sections.map(({label, rows}) => {
+     const matches = rows.filter(row =>
+       [title, label, ...row].join(' ').toLowerCase().includes(key))
+     if (!matches.length) return ''
+     return `<details${open}><summary>${label}</summary>
+       <table aria-label="${label}"><thead><tr><th>Alak</th><th>Példa</th><th>Kiejtés</th></tr></thead>
+       <tbody>${matches.map(([form, question, de, hu, sound]) =>
+         `<tr><td lang="de"><b>${form}</b></td><td><small>${question}</small><br><span lang="de">${de}</span><br>${hu}</td><td>${sound}</td></tr>`).join('')}</tbody></table>
+       </details>`
+   }).join('')
+   return content ? `<details${open}><summary style="background:${colors[i]};padding:12px;border-radius:10px">${title}</summary><p>${info}</p>${content}</details>` : ''
+ }).join('')
+ return groups ? '<section><h2>Névelők mondatokban</h2>' + groups + '</section>' : ''
+}
+
 function glossary(){
  app.innerHTML=chapterHeader()+'<h1>A fejezet szótára</h1><input style="width:100%" placeholder="Keresés magyarul vagy németül" aria-label="Keresés" oninput="showEntries(this.value)"><div id="entries"></div>'
  showEntries('')
@@ -79,7 +249,7 @@ function showEntries(query){
  for(const row of n===0?firstWords:decks.slice(n,n===1?2:6).flat()){
  if(!used.has(row[0])){base.push([20,...row.slice(0,3)]);used.add(row[0])}
  }
- document.querySelector('#entries').innerHTML=Array.from({length:19},(_,i)=>i+2).map(i=>{
+ document.querySelector('#entries').innerHTML=articleGuide(query)+Array.from({length:19},(_,i)=>i+2).map(i=>{
  const rows=base.filter(r=>r[0]===i&&r.join(' ').toLowerCase().includes(query.toLowerCase())).map(r=>r.slice(1))
  return rows.length?'<details class="topic" '+(query?'open':'')+'><summary>'+(categories[i]||'Példák és szóalakok')+' ('+rows.length+')</summary>'+'<table><tr><th>Német</th><th>Magyar</th><th>Kiejtés</th></tr>'+rows.map(([d,h,p])=>'<tr><td>'+d+'</td><td>'+h+'</td><td>'+p+'</td></tr><tr><td colspan="3">'+easyPanel(explain(d,h),'Miért így? · '+d,d,h)+'</td></tr>').join('')+'</table>'+'</details>':''
  }).join('')||'<p>Ebben a fejezetben nincs találat.</p>'
