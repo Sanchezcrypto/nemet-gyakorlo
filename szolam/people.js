@@ -19,22 +19,13 @@ function subjectInfo(row){
  const verb=tokens[index===0?1:index-1]
  if(word==='sie'&&!['liest','nimmt','geht','spielt','hat','trägt'].includes(verb))return null
  const hans=lesson===4
- const fixed=hans||/Pia|lány|nő\)|Hans|férfi\)/i.test(hu)
- return {index,word,hans,fixed}
+ return {index,word,hans}
 }
-function validWritten(value,row){
- const input=norm(value),goal=norm(row[0])
- if(row[0]==='Sie'&&value.trim()==='sie')return false
- if(input===goal)return true
+function personPrompt(row,text){
  const info=subjectInfo(row)
- if(info&&!info.fixed){
- const parts=goal.split(' ')
- for(const subject of ['er','sie','es']){
- parts[info.index]=subject
- if(parts.join(' ')===input)return true
- }
- }
- return false
+ if(!info||/Pia|Hans|lány|férfi/.test(text))return text
+ const label=info.word==='er'?'férfi':'nő'
+ return /^ő /i.test(text)?text.replace(/^ő /i,m=>m.trim()+' ('+label+') '):text+' ('+label+')'
 }
 function peopleExample(key){
  const [de,hu,pr]=examplesOfPeople[key]
@@ -50,7 +41,7 @@ function personFeedback(row,value){
  const correct=row[0]==='Sie'?'formal':target
  return '<section class="contrast"><h3>Kiről beszélsz?</h3><div class="pair"><div>A te szavad'+peopleExample(typed)+'</div><div>Ide ez kell'+peopleExample(correct)+'</div></div></section>'
  }
- const {index,hans,fixed,word}=info
+ const {index,hans,word}=info
  const chosen=input[index]
  const parallel=subject=>{
  const sentence=row[0].split(' ')
@@ -58,14 +49,14 @@ function personFeedback(row,value){
  const sound=row[2].split(' ')
  sound[index]=subject==='er'?'ér':'zí'
  if(target==='er hat')return peopleExample(subject)
- if(target==='er heißt hans homann'||target==='er heißt')return subject==='er'?'<div class="case">Er heißt Hans.<br>Hans a neve.<br>ér hájszt hansz</div>':'<div class="case">Sie heißt Pia.<br>Pia a neve.<br>zí hájszt pía</div>'
+ if(target==='er heißt hans weber'||target==='er heißt')return subject==='er'?'<div class="case">Er heißt Hans.<br>Hans a neve.<br>ér hájszt hansz</div>':'<div class="case">Sie heißt Pia.<br>Pia a neve.<br>zí hájszt pía</div>'
  if(target==='sie nimmt')return '<div class="case">'+(subject==='er'?'Er':'Sie')+' nimmt die U-Bahn.<br>Metróval megy.<br>'+(subject==='er'?'ér':'zí')+' nimt dí úbán</div>'
  const translation=row[1].replace(/ *\(egy lány vagy nő\)/,'').replace('Pia ','Ő ')
  return '<div class="case"><strong>'+sentence.join(' ')+'</strong><span>'+translation+'</span><em>'+sound.join(' ')+'</em></div>'
  }
- const note=hans?'Most Hansról mesélsz. Ő férfi, ezért itt er kell.':fixed?'A kérdésben egy nőről van szó. Ezért itt sie kell.':'A magyar mondatból nem derül ki, hogy férfiról vagy nőről beszélünk. Mindkét válasz jó.'
- const extra=chosen==='es'?'<p>Ha a gyerekről már tudjuk, hogy róla van szó, az es is jó lehet.</p>'+peopleExample('es'):''
- const plural=target==='er hat'?'<p>És ha többen vannak? A sie ilyenkor azt jelenti, hogy ők. A hat helyére haben kerül.</p>'+peopleExample('they'):''
+ const note=hans?'Most Hansról mesélsz. Ő férfi, ezért itt er kell.':word==='er'?'Itt férfiról van szó, ezért er kell.':'Itt nőről van szó, ezért sie kell.'
+ const extra=chosen==='es'&&target!=='er geht'?'<p>Ha a gyerekről már tudjuk, hogy róla van szó, az es is jó lehet.</p>'+peopleExample('es'):''
+ const plural=target==='er geht'?'<p>Egy embernél az ige <b>geht</b>. Nőre is így mondjuk: <b>sie geht</b>. A <b>sie gehen</b> jelentése „ők mennek”.</p><p>Ha előtte a <b>das Kind</b> (a gyerek) szerepelt, akkor <b>es geht</b> is lehet. A Kind németül semlegesnemű.</p>':target==='er hat'?'<p>És ha többen vannak? A sie ilyenkor azt jelenti, hogy ők. A hat helyére haben kerül.</p>'+peopleExample('they'):''
  const other=subjects.includes(chosen)&&!['er','sie','es'].includes(chosen)?'<p>Ha ezt a személyt választod, az ige is változhat.</p>'+peopleExample(chosen):''
  return '<section class="contrast"><h3>Kiről van szó?</h3><p>'+note+'</p><div class="pair"><div>Férfi · <mark>er</mark>'+parallel('er')+'</div><div>Nő · <mark>sie</mark>'+parallel('sie')+'</div></div>'+plural+extra+other+'</section>'
 }

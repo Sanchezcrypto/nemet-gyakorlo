@@ -1,11 +1,11 @@
 const {acceptWriting,writingHelp,writingPrompt,alternatives}=(()=>{
 const hints={
- Ulrike:'Női név · U… (ulríke)',Pia:'Női név · P… (pía)',Siemens:'Cégnév · S… (zímensz)',Maier:'Családnév · M… (máj­er, ai-val)', 'Michael Keaton':'A színész neve (májkel kíten)','Hans Homann':'A műsorvezető neve (hansz hóman)',
- nicht:'nem · amikor tagadod, hogy valamit csinálsz',sein:'lenni (a szótári alak)', ist:'ő van · a „lenni” megfelelő alakja',gearbeitet:'dolgoztam · mi hiányzik? Ich habe ___ .',Ihre:'Az Ön anyja · ___ Mutter (magázva)', 'alt / alten':'idős / idős embereknek · írd be mindkét hiányzó szót sorrendben! Er ist ___. Ich helfe ___ Leuten.',
- 'ich kann':'tudok, képes vagyok rá','sie nimmt':'ő elvesz valamit · a „venni” szóval', 'ich google':'én rákeresek a Google-ben', 'ich treffe':'találkozom valakivel · a „találkozni” szóval', 'er nimmt':'ő elvesz valamit', 'du nimmst':'te elveszel valamit', 'Sie hören':'Ön hall, hallgat valamit', 'Sie geht sehr gern ins Fitnessstudio.':'Pia nagyon szeret edzőterembe járni.','Skypen Sie?':'Szokott Skype-olni? (Ön)', 'Und was machen Sie beruflich?':'És mivel foglalkozik Ön?', 'Sie wohnen':'Ön lakik valahol', 'Ich google alles.':'Mindenre rákeresek a Google-ben.', 'sie gehen':'ők mennek', 'er trägt':'ő visel valamit', 'es':'ez, az · például amikor egy gyerekről beszélsz (das Kind)', 'da':'ott', 'zu':'-hoz, -hez, -höz · amikor valakihez mész', 'welche':'milyen? · ___ Musik?', 'nach':'Párizsba · ___ Paris', 'im':'a …-ban, a …-ben (összevonva)', 'ins':'a …-ba, a …-be (összevonva)', 'am':'este · ___ Abend (összevonva)'
+ Ulrike:'Női név · U… (ulríke)',Pia:'Női név · P… (pía)',Siemens:'Cégnév · S… (zímensz)',Maier:'Családnév · M… (máj­er, ai-val)', 'Jonas Berg':'A színész neve (jónász berk)','Hans Weber':'A műsorvezető neve (hansz véber)',
+ nicht:'nem · amikor tagadod, hogy valamit csinálsz',sein:'lenni (a szótári alak)', ist:'ő van · csak az igét írd le (mindhárom nemnél azonos)',gearbeitet:'dolgoztam · mi hiányzik? Ich habe ___ .',Ihre:'Az Ön anyja · ___ Mutter (magázva)', 'alt / alten':'idős / idős embereknek · írd be mindkét hiányzó szót sorrendben! Er ist ___. Ich helfe ___ Leuten.',
+ 'ich kann':'tudok, képes vagyok rá','sie nimmt':'ő elvesz valamit · a „venni” szóval', 'ich google':'én rákeresek a Google-ben', 'ich treffe':'találkozom valakivel · a „találkozni” szóval', 'er nimmt':'ő elvesz valamit', 'du nimmst':'te elveszel valamit', 'Sie hören':'Ön hall, hallgat valamit', 'Sie geht sehr gern ins Fitnessstudio.':'Pia nagyon szeret edzőterembe járni.','Skypen Sie?':'Szokott Skype-olni? (Ön)', 'Und was machen Sie beruflich?':'És mivel foglalkozik Ön?', 'Sie wohnen':'Ön lakik valahol', 'Ich google alles.':'Mindenre rákeresek a Google-ben.', 'sie gehen':'ők mennek', 'er trägt':'ő visel valamit', 'es':'ez, az (semlegesnemű) · például amikor egy gyerekről beszélsz (das Kind)', 'da':'ott', 'zu':'-hoz, -hez, -höz · amikor valakihez mész', 'welche':'milyen? · ___ Musik?', 'nach':'Párizsba · ___ Paris', 'im':'a …-ban, a …-ben (összevonva)', 'ins':'a …-ba, a …-be (összevonva)', 'am':'este · ___ Abend (összevonva)'
 }
 function writingPrompt([de,hu]){
- return hints[de]||hu
+ return personPrompt([de,hu],hints[de]||hu)
 }
 const variantNotes={
  home:['A wohnen azt mondja meg, hol laksz. A leben azt is jelentheti, hogy ott élsz.','Ich wohne in Berlin.|Berlinben lakom.|ih vóne in berlín','Ich lebe in Berlin.|Berlinben élek.|ih lébe in berlín'],
@@ -26,7 +26,7 @@ for(const pair of ['wohnen|leben','wohne|lebe','wohnst|lebst','wohnt|lebt','ich 
 for(const pair of ['fahren|reisen','ich fahre|ich reise','du fährst|du reist','er fährt|er reist','Morgen fahre ich nach Paris|Ich fahre morgen nach Paris|Ich reise morgen nach Paris|Morgen reise ich nach Paris','weil ich nach Paris fahre|weil ich nach Paris reise|da ich nach Paris fahre|da ich nach Paris reise'])group(pair,'trip')
 for(const pair of ['ich jobbe|ich arbeite','du jobbst|du arbeitest','Sie jobben|Sie arbeiten','er arbeitet|er jobbt','Jobbt Ihre Freundin auch|Arbeitet Ihre Freundin auch|Arbeitet auch Ihre Freundin|Jobbt auch Ihre Freundin','Nein meine Freundin jobbt nicht im Moment|Nein meine Freundin jobbt im Moment nicht|Nein meine Freundin arbeitet im Moment nicht|Nein im Moment arbeitet meine Freundin nicht|Nein im Moment jobbt meine Freundin nicht'])group(pair,'job')
 for(const n of ['Ulrike','Petra Schmidt'])group('Ich heiße '+n+'|Ich bin '+n+'|Mein Name ist '+n,'name')
-group('Er heißt Hans Homann|Sein Name ist Hans Homann|Er ist Hans Homann','name')
+group('Er heißt Hans Weber|Sein Name ist Hans Weber|Er ist Hans Weber','name')
 group('Wie heißt du|Wie ist dein Name|Wie lautet dein Name','name')
 group('Wie heißen Sie|Wie ist Ihr Name|Wie lautet Ihr Name','name')
 for(const p of ['der Laptop|das Laptop','ein neuer Laptop|ein neues Laptop','Ich sehe den Laptop|Ich sehe das Laptop','Ich sehe einen Laptop|Ich sehe ein Laptop'])group(p,'laptop')
@@ -92,7 +92,7 @@ Sie liest ein Buch|Ein Buch liest sie
 Er trägt ein T-Shirt|Ein T-Shirt trägt er|Er hat ein T-Shirt an
 Er studiert Medizin|Medizin studiert er
 Ich studiere Physik|Physik studiere ich
-Er arbeitet bei Radio Ö24|Bei Radio Ö24 arbeitet er|Er arbeitet für Radio Ö24
+Er arbeitet bei Radio Nord|Bei Radio Nord arbeitet er|Er arbeitet für Radio Nord
 Er isst zu Mittag meistens Sushi|Er isst meistens Sushi zu Mittag|Er isst meistens zu Mittag Sushi|Zu Mittag isst er meistens Sushi|Meistens isst er Sushi zu Mittag|Er isst mittags meistens Sushi
 Er spricht natürlich Deutsch aber auch Englisch und Spanisch|Natürlich spricht er Deutsch aber auch Englisch und Spanisch
 Er schläft oft lange|Oft schläft er lange
@@ -108,7 +108,7 @@ Und woher kommt ihr|Und wo kommt ihr her|Woher kommt ihr|Wo kommt ihr her
 Und wo wohnt ihr|Wo wohnt ihr|Wo lebt ihr|Und wo lebt ihr
 Ich sehe Filme|Ich schaue Filme|Ich schaue mir Filme an
 Er sieht Filme|Er schaut Filme|Er schaut sich Filme an
-Er sieht gern Filme mit Michael Keaton|Er schaut gern Filme mit Michael Keaton|Er schaut sich gern Filme mit Michael Keaton an
+Er sieht gern Filme mit Jonas Berg|Er schaut gern Filme mit Jonas Berg|Er schaut sich gern Filme mit Jonas Berg an
 Ich google|Ich googele
 Ich google alles|Ich googele alles
 nicht gern|ungern
@@ -178,12 +178,6 @@ function alternatives(row){
  if(goal==='fahre')add('ich reise',variantNotes.trip)
  if(goal==='jobbe'||goal==='jobbst')add(goal==='jobbe'?'ich arbeite':'du arbeitest',variantNotes.job)
  if(goal==='arbeitete')tips.delete(variantNotes.short)
- const info=subjectInfo(row)
- if(info&&!info.fixed)for(const s of [...forms])for(const p of ['er','sie','es']){
- if(/^(er|sie) /i.test(s))add(s.replace(/^er|^sie/i,p))
- else if(/ er$| sie$/i.test(s))add(s.replace(/ (er|sie)$/i,' '+p))
- else if(/^sein Name/.test(s))add('ihr Name ist')
- }
  if(/^(Morgen |Am |Er schläft|Wir bleiben|Er isst zu)/i.test(de)&&goal.includes(' ' )&&forms.size>1)tips.add(moveNote)
  if(tips.has(variantNotes.short)){
  const tip=[variantNotes.short[0]]
@@ -203,16 +197,41 @@ function alternatives(row){
  if(goal==='und wo wohnt ihr')tips.add(variantNotes.home)
  else for(const [key,t] of Object.entries(variantNotes))if(key.length>4&&goal.includes(norm(key))){tips.add(t);break}
  }
- return {forms:[...new Map([...forms].map(s=>[s.startsWith("Sie ")?"S"+norm(s):norm(s),s])).values()],tips:[...tips]}
+ const unique=new Map()
+ for(const form of forms){
+ const key=form.startsWith("Sie ")?"S"+norm(form):norm(form)
+ if(!unique.has(key))unique.set(key,form)
+ }
+ return {forms:[...unique.values()],tips:[...tips]}
+}
+
+const tidy=s=>s.normalize('NFC').trim().replace(/\s+/gu,' ')
+const letters=s=>tidy(s.replace(/\p{P}/gu,''))
+const keyOf=s=>letters(s).toLowerCase()
+function matchWriting(v,forms){
+ const input=tidy(v),key=keyOf(input)
+ if(!key)return
+ const matches=forms.filter(s=>keyOf(s)===key)
+ return matches.find(s=>tidy(s)===input)||matches.find(s=>letters(s)===letters(input))||matches[0]
 }
 function acceptWriting(v,row){
- const val=v.trim().replace(/\s+/g,' ')
- if(/^sie /.test(val)&&['lernen','studieren','trinken','jobben','skypen'].includes(row[0]))return false
- if(/^(Wie ist Ihr|Wie lautet Ihr|.*Ihre Freundin)/i.test(val)&&/\sihr/i.test(val)&&/\sihr/.test(val))return false
- if(/^(Sie |Sie$)/.test(row[0])&&!subjectInfo(row)&&/^sie\b/.test(val))return false
- if(/\sSie\b/.test(row[0])&&/\ssie\b/.test(val))return false
- if(row[0]==='Ihre'&&/^i/.test(val))return false
- return alternatives(row).forms.some(s=>norm(s)===norm(val))
+ return Boolean(matchWriting(v,alternatives(row).forms))
+}
+function spellingNote(v,forms){
+ const expected=matchWriting(v,forms)
+ if(!expected||tidy(v)===tidy(expected))return ''
+ const caps=letters(v)!==letters(expected)
+ const punctuation=s=>tidy(s).toLowerCase().replace(/\s*([\p{P}])\s*/gu,'$1')
+ const marks=punctuation(v)!==punctuation(expected)
+ if(!caps&&!marks)return ''
+ const hint=caps?(marks?'a kis- és nagybetűkre és az írásjelekre':'a kis- és nagybetűkre'):'az írásjelekre'
+ const typed=Array.from(tidy(v).replace(/[\p{P}\s]/gu,''))
+ let i=0
+ const sample=Array.from(expected,c=>{
+ const highlight=/\p{P}/u.test(c)?marks:!(/\s/u.test(c))&&typed[i++]!==c
+ return highlight?'<mark>'+escapeText(c)+'</mark>':escapeText(c)
+ }).join('')
+ return '<p>Figyelj '+hint+'!</p><p>Helyes írásmód<br><strong>'+sample+'</strong></p>'
 }
 function writingHelp(row,v,ok){
  const {forms,tips}=alternatives(row)
@@ -223,7 +242,7 @@ function writingHelp(row,v,ok){
  const body='<p>'+label+'</p><div class="pair">'+sentences.map(s=>'<div class="case">'+s.split('|').map((p,j)=>['<strong>','<span>','<em>'][j]+p+['</strong>','</span>','</em>'][j]).join('')+'</div>').join('')+'</div>'
  return i?'<details><summary>'+label.split('.')[0]+'</summary>'+body+'</details>':body
  }).join('')
- return success+show+tipHtml+(ok&&v&&norm(v)!==norm(row[0])?'<p><b>A könyv példája szavanként</b></p>':'')
+ return success+(ok&&v?spellingNote(v,forms):'')+show+tipHtml+(ok&&v&&norm(v)!==norm(row[0])?'<p><b>A könyv példája szavanként</b></p>':'')
 }
 
 return {acceptWriting,writingHelp,writingPrompt,alternatives}})();

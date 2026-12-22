@@ -1,29 +1,3 @@
-const lessonsInPlainWords=[
-[
-'Az asztal, az ajtó, az ablak. Magyarul mindhárom előtt „az” áll. Ha azt mondod, hogy „a ház”, az „az” azért rövidül le, mert a ház mássalhangzóval kezdődik.|Németül a Tisch és a Tür is t-vel kezdődik. Mégis der Tisch és die Tür. A kezdőbetűből tehát nem tudsz választani. Minden főnév tartozik egy csoportba. Ezeket hívják hímnemnek (der), nőnemnek (die) és semlegesnemnek (das).|Egy asztalnak nincs valódi neme. A „hímnem” itt csak azt jelenti, hogy ha megnevezed, a der kerül elé. Ezért érdemes egyben megjegyezni a két szót.',
-'Ich gehe. – Megyek. Er geht. – Ő megy. Sie gehen. – Ők mennek.|Ki megy? Először én, aztán ő, végül többen. Magyarul a „megyek” végéből már tudod, hogy én. Németül az ich szót is kimondod.|Mindhárom alakban ott a geh. Ez hordozza a „menni” jelentést. A végén az e, a t vagy az en attól függ, ki megy. Ezt a változtatást hívják ragozásnak.',
-'Der Hund beißt den Mann. – A kutya megharapja a férfit.|Ki harap? A kutya. Kit harap meg? A férfit. Magyarul a férfi végére tett t segít. Németül a Mann végére semmi sem kerül. Az előtte álló der változik den alakra. Akit megharapnak, az a mondat tárgya. Ezért mondjuk, hogy tárgyesetben áll.|Den Hund beißt der Mann. – A kutyát a férfi harapja meg. Most a den a kutya előtt van. Hiába olvasod a kutyát először, ő kapja a harapást.',
-'Da ist ein Mann. – Ott van egy férfi. Ich sehe einen Mann. – Látok egy férfit.|Ki van ott? Egy férfi. Kit látok? Egy férfit. A magyar t helyett itt az ein végén látszik a különbség. Az ein kap egy en végződést.|Ugyanez történik az „apám” szóval. Mein Vater kommt. – Jön az apám. Ich sehe meinen Vater. – Látom az apámat. A Vater változatlan, a mein lesz meinen.|Ez a változás az egyes számú der csoport sajátossága. Az eine Frau és az ein Haus ugyanúgy hangzik akkor is, ha őt vagy azt látom.',
-'Ein neuer Tisch – egy új asztal. Eine neue Tür – egy új ajtó. Ein neues Fenster – egy új ablak.|Mi az, ami mindháromszor ugyanaz? Az „új” jelentése. Ezt a neu rész adja. Mi változik? A tárgy, amit leírsz.|Először idézd fel a teljes nevet. Der Tisch esetén neu + er, die Tür esetén neu + e, das Fenster esetén neu + es. Az ein önmagában az asztal és az ablak előtt is azonos. A neuer és a neues végén már hallod a különbséget.|Ez a minta akkor működik, ha így nevezel meg egy dolgot. Ha már látod az asztalt, így mondod: Ich sehe einen neuen Tisch. – Látok egy új asztalt.',
-'Morgen fahre ich nach Paris. – Holnap Párizsba utazom.|Mikor? Holnap. Ez az első rész. Mit csinálok? Utazom. Ez a második. Ki? Én. Ezért kerül az ich a fahre mögé. A „ma reggel” két szó, de együtt felel a „mikor?” kérdésre, ezért egy helyet foglal.|Ha igennel vagy nemmel lehet válaszolni, az ige előre kerül. Hast du ein Tablet? – Van táblagéped? Udvarias kérésnél is ezzel kezdesz. Öffnen Sie das Fenster! – Nyissa ki az ablakot!|Ha az okot mondod el, a weil jelentése „mert”. A vele kezdődő részben az ige a végére kerül. Weil ich nach Paris fahre. – Mert Párizsba utazom.',
-'Ich arbeite gerade. – Éppen dolgozom. Ich arbeite jeden Tag. – Mindennap dolgozom.|Mikor dolgozom? Az elsőben most, a másodikban rendszeresen. Az arbeite ugyanaz marad. A gerade vagy a jeden Tag mondja meg, melyikről van szó.|Ich habe gearbeitet. – Dolgoztam. A habe itt a múlt idő felépítésében segít. A gearbeitet mondja meg, mit csináltam. A két szó együtt adja a magyar „dolgoztam” szót.|Ich arbeitete. – Dolgoztam. Ez is múlt idő. Beszélgetésben ennél az igénél gyakori a két szóból álló forma, elbeszélő szövegben az egyszavas is.'
-],[
-'Du kommst. – Jössz. Ich komme. – Jövök.|Ki jön? Ha te, akkor du. A szótárban a kommen alakot találod, vagyis „jönni”. Vedd le a végéről az en részt. Marad a komm. Ezt hívjuk szótőnek.|A komm után te esetén st kerül, így lesz kommst. Ha magadról beszélsz, e kerül oda, így lesz komme. Ugyanezt hallod magyarul a „jössz” és a „jövök” különbségében.',
-'Wo wohnst du? – Hol laksz? Ich wohne in Berlin. – Berlinben lakom.|Ki lakik Berlinben? Mindkét mondat ugyanarról az emberről szól. A kérdező neked mondja, hogy „te”, ezért du wohnst. Te magadról mondod, hogy „én”, ezért ich wohne.|A wo kéri a helyet. A válaszban az in Berlin adja meg. A magyar „-ben” németül külön szóként a város elé kerül. Ha azt kérdezik, honnan jössz, akkor woher a kérdőszó és aus Berlin a válasz.',
-'Jobbt Ihre Freundin auch? – Az Ön barátnője is vállal alkalmi munkát?|Ki dolgozik? A barátnő. Az „Ön” csak azt mondja meg, kinek a barátnője. Ha a teljes kifejezést kicseréled az „ő” szóra, már hallod, hogy egy emberről van szó. Ezért jobbt.|Carla und Sophia spielen Fußball. – Carla és Sophia fociznak. Ki focizik? Ketten. A két nevet együtt az „ők” szóval tudod helyettesíteni. Ezért spielen.',
-'Wo wohnt sie? – Hol lakik ő? Wo wohnen sie? – Hol laknak ők? Wo wohnen Sie? – Hol lakik Ön, vagy hol laknak Önök?|Mindháromban „zí” hangzik el. Először az igét figyeld. A wohnt mellett itt egy nőről beszélünk. A wohnen mellett vagy több emberről beszélünk, vagy udvariasan megszólítunk valakit.|Írásban a mondat közepén a nagy S jelzi a magázást. Mondat elején mindegyik nagybetűs. Hallás után a beszélgetésből derül ki, hogy valakiről beszélnek vagy hozzá beszélnek.',
-'Ihr trinkt Kaffee. – Kávét isztok.|Ki iszik? Ti. Mi a cselekvés? Inni. A szótári alak trinken. Az en nélkül marad a trink. A „ti” mellett t kerül hozzá, így kapod a trinkt alakot. Ez a mondathoz igazított, vagyis ragozott ige.|Elég megszámolni az embereket? Nem. A „mi” és a „ti” is több ember, mégis wir trinken és ihr trinkt. Először azt döntsd el, benne vagy-e a csoportban, hozzájuk beszélsz-e, vagy róluk mesélsz.'
-],[
-'Du arbeitest. – Dolgozol.|Ki dolgozik? Te. Az arbeiten végéről levesszük az en részt. Marad az arbeit. Ha rögtön hozzátennéd az st végződést, a végén t, sz és t hang torlódna össze.|A németben ide egy rövid e hang kerül. Így lesz arbeit + e + st. Ha ő dolgozik, akkor arbeit + e + t. A plusz e ugyanott marad.|Hasonló a reden → ihr redet. Bizonyos mássalhangzók után az m és az n után is nehéz lenne kimondani a szó végét, ezért du atmest és es regnet. A kommen esetén viszont du kommst.',
-'Du tanzt. – Táncolsz. Du reist. – Utazol.|Miért nincs külön s a t előtt? A tanzen töve tanz. A német z magyarul c, aminek a végén már hallasz egy sz hangot. A reisen töve reis, itt is megvan ez a hang.|Ha a tő s, ß, x vagy z betűre végződik, a te alakhoz elég a t. Így lesz heiß + t és mix + t. A du továbbra is azt jelenti, hogy „te”.',
-'Wir wandern. – Túrázunk. Ich bügle das Hemd. – Kivasalom az inget.|Mi marad a wandern végéről az n levétele után? Wander. Az er a szóhoz tartozik. A „mi” alakban visszakerül az n, így megint wandern lesz.|A bügeln végéről is csak az n kerül le. Az „én” alakban a bügel belső e hangja gyakran kiesik, és a végére kerül egy e. Így lesz bügle. A googeln ugyanígy rövidül az ich google alakban.',
-'Ich schlafe. – Alszom. Du schläfst. – Alszol. Er schläft. – Ő alszik.|Takard le a szó végét. A schlaf helyén most schläf marad. Vagyis két dolog történt. Belül az a helyén ä áll, a végén pedig a személynek megfelelő st vagy t.|Ezeknél az igéknél jelen időben a te és az ő alakban keresd a cserét. A „mi alszunk” újra wir schlafen. A kommen viszont du kommst marad. A szótári alakból nem mindig lehet kitalálni, melyik igénél lesz csere.',
-'Ich fahre gern Ski und schwimme viel. – Szeretek síelni, és sokat úszom.|Ki beszél? Hans saját magáról. Most te mesélsz róla. Az „én” helyére „ő” kerül. Er fährt gern Ski und schwimmt viel. – Szeret síelni, és sokat úszik.|Ki síel? Hans. Ki úszik? Szintén Hans. Ezért mindkét igét át kell alakítani. A fahren belsejében az a is változik, a schwimmen belsejében semmi. Az und után nem kell még egyszer kiírni az er szót.',
-'Magda isst gern Pizza. – Magda szeret pizzát enni.|Ki? Magda. Mit csinál? Eszik. Mit eszik? Pizzát. A magyar „szeret enni” németül úgy áll össze, hogy „szívesen eszik”. Ezért az essen igét változtatjuk meg, a gern szó marad.|Most cseréld ki Magdát arra, hogy „mi”. Wir essen gern Pizza. – Szeretünk pizzát enni. Csak az változott, ki eszik, így az isst helyére essen került.'
-]]
-function panel(content,title='Miért így van? Lépésről lépésre'){
- return '<details class="plain"><summary>'+title+'</summary>'+content.split('|').map(s=>'<p>'+s+'</p>').join('')+'</details>'
-}
 const verbList=`kommen jönni
 wohnen lakni
 hören hallani
@@ -84,197 +58,226 @@ funktionieren működni`.split('\n').map(line=>{
  const you=extra+(/[sßxz]$/.test(root)?'t':'st')
  return {base,meaning:meaning.replaceAll('_',' '),stem,root,extra,you,forms:[base,(base.endsWith('eln')?stem.replace(/el$/,'l'):stem)+'e',root+you,root+extra+'t',stem+extra+'t']}
 })
-function huForPhrase(de){return [...decks.flat(),...dictionary.flat().map(x=>x.slice(1))].find(x=>x[0]===de)?.[1]||de}
-function verbHelp(de){
- const tokens=de.replace(/[.,!?]/g,'').split(' '),low=tokens.map(t=>t.toLowerCase())
- const index=low.findIndex(t=>verbList.some(v=>v.forms.includes(t)))
- if(index<0)return ''
- const word=low[index],v=verbList.find(v=>v.forms.includes(word))
- const {stem,root,forms,base,meaning,extra,you}=v
- if(base==='regnen')return 'Es regnet. – Esik az eső. Ki csinálja? Nincs olyan ember, akit megnevezhetnél. A német mégis kiteszi az es szót. Ezt magyarul nem fordítjuk külön.|A regnen végéről lekerül az en. Marad a regn. Az n és a t közé egy e kerül, így lesz regn<strong>et</strong>.'
- if(word===base&&tokens.length>1&&index>0&&!low.some(t=>['wir','sie','und'].includes(t)))return 'A teljes kifejezés magyarul „'+huForPhrase(de)+'”. A '+base+' itt a cselekvés szótári alakja. Ha magadról beszélsz, az ige előre kerül, és megkapja az én alakját.|Ich '+forms[1]+' '+tokens.slice(0,index).join(' ')+'.'
- if(word===base&&!low.some(t=>['wir','sie','und'].includes(t))&&!de.includes(' / '))return 'A szótárban így találod meg, ha azt keresed, hogy „'+meaning+'”. Ebből önmagában még nem derül ki, ki csinálja.|Ha magadról beszélsz, így kezded: ich '+forms[1]+'. Ha tegezve szólsz valakihez, így kezded: du '+forms[2]+'. '+(stem!==root?'Figyeld a szó belsejét is. A „te” alakban '+stem+' helyett '+root+' áll.':'A két alak ugyanazt a cselekvést jelenti. A végükből hallod a különbséget.')
- const pos=low.includes('ihr')?4:word===forms[3]&&!low.includes('du')?3:forms.indexOf(word)
- const who=pos===0?(low.includes('wir')?'Mi. A beszélő is benne van a csoportban.':tokens.includes('Sie')?'Ön vagy Önök. Udvariasan szólítunk meg valakit.':low.includes('und')?'Két név van itt. Együtt „ők”, még akkor is, ha külön-külön mindegyik név egy embert jelöl.':low.includes('sie')?'Ők. Egyetlen nő esetén itt '+forms[3]+' állna.':'Itt a szótári alakot látod.'):pos===1?'Én. Magyarul ezt az ige végéből is hallod, németül általában az ich szót is kimondod.':pos===2&&low.includes('du')?'Te. A du akkor is téged jelöl, ha csak az ige után olvasod.':pos===4?'Ti. Egyszerre több emberhez beszélsz.':low.includes('freundin')?'A barátnő. Az Ihre vagy meine csak azt mondja meg, kinek a barátnője.':low.includes('bruder')?'A fiútestvéred. A dein jelentése „a te …-d”, de a testvéred csinálja.':tokens.length===1?'Ezt az alakot többféleképpen is hallhatod.':'Egyvalaki. A nevet az „ő” szóval is helyettesítheted.'
- let out='Kihez igazodik az ige? '+who+'|A szótári alak '+base+' („'+meaning+'”). '+(pos===0?'Itt az egész alak megmarad. Hasonlítsd össze az egy embernek mondott tegező formával: du '+forms[2]+'.': 'Ha leválasztod a végéről az '+base.slice(stem.length)+' részt, marad a '+stem+'.')
- if(pos>0){
- if(stem!==root&&[2,3].includes(pos))out+=' Ennél az igénél a te és az ő alakban '+stem+' helyett <strong>'+root+'</strong> áll.'+(base==='nehmen'?' Az e helyén i van, a h eltűnik, és két m-et írsz.':'')
- else if(pos===2)out+=' A szó belseje változatlan marad.'
- if(extra&&pos>1)out+=' Hogy könnyebb legyen kimondani, egy e kerül a végződés elé.'
- if(you==='t'&&pos===2&&low.includes('du'))out+=' A tő végén már van sz hang, ezért elég egy t.'
- if(word===forms[1]&&stem.endsWith('el'))out+=' Az el belső e betűje kiesik.'
- const ending=word.slice((word.startsWith(stem)?stem:word.startsWith(root)?root:word.slice(0,-1)).length)
- out+=' Így áll össze: '+word.slice(0,-ending.length)+'<strong>'+ending+'</strong>.'
- if(tokens.length===1||forms[2]===forms[3]&&pos!==1)out+='|Ugyanez a szóalak ezek mellett állhat: '+[forms[2]===word?'du (te)':'',forms[3]===word?'er vagy sie (ő)':'',forms[4]===word?'ihr (ti)':'',forms[1]===word?'ich (én)':''].filter(Boolean).join(', ')+'.'
- }
- return out
+
+// A step is one question followed by the reasoning needed to answer it.
+const why=(()=>{
+const norm=s=>s.toLowerCase().replace(/[.,!?]/g,'').trim().replace(/\s+/g,' ')
+const step=(q,a)=>[q,a]
+const group=step('Mit árul el a der, a die vagy a das?','Magyarul az asztal, az ajtó és az ablak előtt is „az” áll. Németül *der Tisch*, *die Tür*, *das Fenster*. A tárgy neve a főnév, az előtte álló kis szó a névelő. A szótárban ez mutatja a főnév csoportját. A három csoport neve hímnem (der), nőnem (die) és semlegesnem (das). A tárgy kinézetéből ezt nem tudod biztosan kitalálni. A két szót együtt tanuld meg.')
+const one=step('Mit változtat az, hogy „egy”?','Képzeld el, hogy egy szobát mutatsz meg. „Van itt egy asztal.” Még nem tudom, melyik. „Az asztal új.” Most már tudom, melyikről beszélsz. Amikor csak megnevezel egy dolgot, így váltasz át az „egy” szóra.\n*der Tisch → ein Tisch* (egy asztal)\n*die Tür → eine Tür* (egy ajtó)\n*das Fenster → ein Fenster* (egy ablak)\nAz ablak az ein mellett is a das csoportban marad.')
+const role=step('Miért lesz a der helyett den?','A férfi lát engem. Én látom a férfi*t*. Magyarul a -t jelzi, kit látok. Németül itt a névelő változik. *Der Mann* sieht mich. → Ich sehe *den Mann*. Aki lát, arra azt kérdezed, hogy ki (alanyeset, Nominativ). Akit lát, arra azt, hogy kit (tárgyeset, Akkusativ).')
+const object=step('Mindig változik valami, ha azt kérdezed, hogy „kit?” vagy „mit?”','Magyarul látok egy asztal*t*, egy ajtó*t*, egy ablak*ot*. Németül ezek közül csak a der csoportban látszik a váltás.\n*der → den* és *ein → einen* (Tisch)\n*die → die* és *eine → eine* (Tür)\n*das → das* és *ein → ein* (Fenster)\nAz ajtó és az ablak ugyanúgy az, amit látok. Csak az alakjukon ez nem látszik.')
+const dog=[role,step('Melyikük harap?','*Der Hund* beißt *den Mann*. A kutya harapja meg a férfit.\n*Den Hund* beißt *der Mann*. A kutyát harapja meg a férfi.\nElőször keresd meg a der szót. Akit az utána álló szó jelöl, az harap. A den után találod azt, akit megharap. Ez itt akkor is működik, ha a mondat a den szóval kezdődik.'),step('Mi változna, ha csak a sorrendet cserélnéd fel?','*Den Mann beißt der Hund.* A férfit harapja meg a kutya. A der még mindig a Hund előtt van, tehát továbbra is a kutya harap.')]
+const adjIntro=step('Miért változhat az „új”, ha a jelentése ugyanaz?','Magyarul „új asztal”, „új ajtó”, „új ablak”. Az „új” megmondja, milyen a dolog. Az ilyen szót hívjuk melléknévnek. Németül az alapszó *neu* (noj). Ha közvetlenül a dolog neve elé teszed, a végére betűk kerülnek. Ezt jelenti itt a ragozás. A plusz betűket nem kell külön lefordítanod.')
+const adjChart=step('Miért lesz hol neue, hol neuer, hol neues?','Hasonlítsd össze ugyanazt a három tárgyat. Balra „az új”, jobbra „egy új” áll.\n*der* neu*e* Tisch → ein neu*er* Tisch\n*die* neu*e* Tür → eine neu*e* Tür\n*das* neu*e* Fenster → ein neu*es* Fenster\nBalra a névelő már jelzi a csoportot. Itt mindháromszor elég az -e. Jobbra az ein az asztalnál és az ablaknál ugyanaz. A neu vége mutatja a különbséget. Az -er a der, az -es a das csoportot jelöli. Az eine végén már ott az e, mellette neue áll. A pontos végződéseket egyszer meg kell tanulni, utána más tulajdonságokkal is működnek.')
+const nouns={Tisch:'der asztal',Laptop:'der laptop',Mann:'der férfi',Hund:'der kutya',Frau:'die nő',Tür:'die ajtó',Haus:'das ház',Fenster:'das ablak',Tablet:'das táblagép'}
+function adjective(d){
+ const noun=d.match(/Tisch|Laptop|Frau|Tür|Haus|Fenster|Tablet/)?.[0]||(/neuer/.test(d)?'Tisch':/intelligent/.test(d)?'Frau':d==='neue'?'Tür':/schön/.test(d)?'Haus':'Fenster')
+ const [art,h]=nouns[noun].split(' '),[det,end]={der:['ein','er'],die:['eine','e'],das:['ein','es']}[art]
+ const [word,m]=/intelligent/.test(d)?['intelligent','okos']:/schön/.test(d)?['schön','szép']:['neu','új']
+ return [adjIntro,group,one,adjChart,step('Hogyan rakod össze azt, hogy „egy '+m+' '+h+'”?','Amit tudnod kell fejből → *'+art+' '+noun+'* és *'+word+'* ('+m+').\nAz „egy” miatt '+art+' helyett *'+det+'* kell.\nEhhez a csoporthoz itt *-'+end+'* jár.\n'+word+' + '+end+' = *'+word+end+'*\nEgyütt → *'+det+' '+word+end+' '+noun+'*.'),step('Mikor marad el a végződés?','*Das Fenster ist neu.* Az ablak új. Itt már megnevezted az ablakot, és utána állítasz róla valamit. Ezért simán neu.\n*Das ist ein neues Fenster.* Ez egy új ablak. Itt az „új” az ablak neve előtt áll, ezért kap végződést.'),step('Próbáld ki egy másik szóval','A klein jelentése kicsi. Hogy mondanád, hogy „egy kis '+h+'”? A tárgy és a névelő ugyanaz maradt, így a végződés is.\n*'+det+' klein'+end+' '+noun+'*.')]
 }
-const contextHints=[
-[/woher/i,'A woher egyetlen kérdésben azt kéri, hogy „honnan?”. A választ az aus vezeti be. Aus Wien – Bécsből.'],
-[/^Wo /,'A wo jelentése „hol?”. Ez már elfoglalja az első helyet. Utána rögtön a lakást jelentő ige jön, csak azután derül ki, kit kérdezel.'],
-[/aus /i,'Honnan? Az aus a hely elé kerül. Magyarul ezt a hely végén mondjuk ki, például „Bécsből” vagy „Londonból”.'],
-[/in Berlin/,'Hol? In Berlin – Berlinben. Amit magyarul a város végéhez teszel, azt németül a város előtt mondod ki.'],
-[/^Am /,'Mikor? Az első két szó együtt adja meg az időt. Az ige rögtön ezután jön, ezért az er csak mögötte fér el.'],
-[/gern/,'A gern azt jelenti, hogy „szívesen”. Magyarul gyakran úgy mondjuk, hogy „szeretek” valamit csinálni. Németül magát a cselekvést ragozzuk.'],
-[/Ski/,'A Ski fahren együtt jelenti azt, hogy síelni. Csak a fahren változik. A Ski később kerül a mondatba.'],
-[/hei(ß|ss)/,'A németben egyetlen ige fejezi ki, hogy valakit hogyan hívnak. Az ich heiße magyarul „a nevem…”, a wie heißt du pedig „hogy hívnak?”.'],
-[/bei /i,'A bei itt a munkahelyet vezeti be. Magyarul a cég nevéhez tesszük a „-nál” vagy „-nél” végződést.'],
-[/U-Bahn/,'A nehmen itt közlekedési eszköz választását jelenti. Magyarul egyszerűen azt mondjuk, hogy metróval megy.'],
-[/treff|triff/,'Németül azt mondod meg, kit látsz viszont. Magyarul azt mondjuk, kivel találkozol. Ezért a névhez magyarul hozzákerül a „-val” vagy „-vel”.'],
-[/alten Leuten/,'Kiknek segít? Idős embereknek. A helfen mellett a Leute kap egy n betűt. Ezt a „kinek?” kérdésre felelő alakot hívják részes esetnek.'],
-[/zu Mittag/,'A zu Mittag együtt jelenti, hogy „ebédre”. A meistens azt mondja meg, hogy ez a legtöbbször így történik.'],
-[/im /i,'Az im két szó összevonása, in + dem. A helyet magyarul általában a „-ban” vagy „-ben” végződéssel mondjuk.'],
-[/Schweiz/,'A város neve Basel. A liegt itt azt jelenti, hogy valahol található. A die Schweiz a „hol?” kérdésre in der Schweiz lesz.'],
-[/^\w+ (du|Sie|ihr) .*\?$|^(Skyp|Jobbt|Versteht)/,'Elég lenne igennel vagy nemmel felelni. Az ilyen kérdés elején rögtön a cselekvést hallod.']
+function nounSteps(d){
+ const n=d.split(' ').pop(),[art,h]=nouns[n].split(' '),det=art==='die'?'eine':'ein',specific=/den |die |das /.test(d),see=d.startsWith('Ich sehe')
+ const before=specific?art:det,after=art==='der'?(specific?'den':'einen'):before
+ return [step('Mi az, amit fejből kell tudnod?',(/^[aáeéiíoóöőuúüű]/.test(h)?'Az ':'A ')+h+' németül *'+art+' '+n+'*. A névelő (*'+art+'*) mutatja, melyik sorban keresd a szót. Ha csak a '+n+' jut eszedbe, a szótárban nézd meg az előtte álló szót is.'),group,one,...see?[role,object,step('Hogyan áll össze a mondat?','*Ich* = én. A sehen (látni) én mellett *sehe*. A „mit vagy kit látok?” kérdésre válaszolsz. '+(specific?'Egy ismert dologról vagy személyről van szó.':'Egyet említesz, ezért az „egy” alakjából indulj ki.')+' Ebben a csoportban '+(before===after?'marad a '+before:before+' helyett '+after+' kell')+'.\n*Ich sehe '+after+' '+n+'.*')]:[step('Hogyan használod ezt a szót?',art+' '+n+' → *'+det+' '+n+'* (egy '+h+'). Ha csak megnevezed, ennyi elég. Ha azt mondod, mit látsz, '+(art==='der'?'az ein helyére einen kerül':'az „egy” alakja itt sem változik')+'.\n*Ich sehe '+(art==='der'?'einen':det)+' '+n+'.*')]]
+}
+const person=step('Miért kell külön szó arra, hogy ki?','A „lakom” végéből hallod, hogy én. A németben általában külön is kimondod, hogy *ich* (én). Azután a cselekvést vagy állapotot kifejező szót, az igét is hozzá igazítod. „Én lakom” → *ich wohne*. „Te laksz” → *du wohnst*.')
+const regular=step('Honnan jönnek a betűk?','A szótárban *wohnen* = lakni. Vedd le a végéről az -en részt. A megmaradt *wohn-* a szótő. Ehhez illeszd a megfelelő véget.\n*ich* wohn*e* – én lakom\n*du* wohn*st* – te laksz\n*er / sie / es* wohn*t* – ő lakik\n*wir* wohn*en* – mi lakunk\n*ihr* wohn*t* – ti laktok\n*sie* wohn*en* – ők laknak\n*Sie* wohn*en* – Ön lakik, Önök laknak\nEzt a mintát tanuld meg egyszer. Utána sok igénél csak a wohn részt kell kicserélned.')
+const sie=step('Hogyan döntöd el, kit jelent a „zí”?','*Sie wohnt hier.* Ő itt lakik. A wohnt egy emberre utal, itt egy nőre.\n*Sie wohnen hier.* Ők itt laknak. Vagy azt mondom Önnek, hogy Ön itt lakik.\nMondat elején mindig nagy a kezdőbetű. A wohnen alakból sem tudod eldönteni, hogy több emberről mesélek, vagy magázok valakit. Ehhez tudnod kell, kivel beszélek és kiről van szó.')
+const order=step('Hová kerül az ige?','*Ich fahre morgen nach Paris.* Holnap Párizsba utazom. Kezdd inkább azzal, hogy mikor.\n*Morgen | fahre | ich | nach Paris.*\nA fahre a második helyen marad, így az ich mögé kerül. Egy hely több szó is lehet. Az *am Abend* (este) együtt válaszol arra, hogy mikor.')
+const ask=step('Mitől lesz kérdés?','*Du wohnst hier.* Itt laksz. Ha igen vagy nem a várt válasz, az ige előremegy. *Wohnst du hier?* Itt laksz? Ha a hely hiányzik, tedd elé a kérdőszót. *Wo wohnst du?* Hol laksz? A du miatt mindháromszor ugyanaz a wohnst kell.')
+const past=step('Miért van kétféle „dolgoztam”?','*Ich arbeite.* Dolgozom. A jelen időt hívják Präsensnek.\n*Ich arbeitete.* Dolgoztam. A dolgozás és a múlt egyetlen szóban van. Ez a Präteritum, gyakori elbeszélésekben. Az arbeit után a könnyebb kiejtéshez e, majd a múltat jelző te jön.\n*Ich habe gearbeitet.* Dolgoztam. Beszédben gyakran ezt hallod. Ez a Perfekt. A habe az ich mellé igazodik, a gearbeitet a mondat végére kerül. Itt a habe szót nem fordítjuk külön.')
+const pastBuild=step('Hogyan lesz az arbeiten szóból gearbeitet?','*arbeiten* (dolgozni) → vedd le az -en végét → *arbeit*. Sok egyszerű igénél ge- kerül előre és -t a végére. A két t közé itt e kell.\n*ge + arbeit + e + t = gearbeitet*.\nA machen (csinálni) esetében elég *ge + mach + t = gemacht*. Ez egy gyakori minta. A kivételeket az igével együtt tanuld, például sehen → gesehen (látni → látott).')
+const change=step('Honnan tudod, hogy a szó közepe is változik-e?','*kommen* (jönni) → er kommt, de *sprechen* (beszélni) → er spricht. A magyar jelentésből nem derül ki, melyik vált. Jegyezd meg párban a szótári alakot és az „ő” alakot. Ha itt vált a magánhangzó, ezeknél az igéknél a „te” alak is vált. A „mi” és a „ti” visszatér az eredeti tőhöz.')
+const names=step('Mit csinálsz, ha név áll az ich vagy az er helyén?','Péter egy ember. *Peter wohnt hier* és *er wohnt hier* ugyanazt az igealakot kapja. Ha Péter és Anna együtt laknak itt, róluk azt mondhatod, hogy „ők”. Ezért *Peter und Anna wohnen hier*. A név helyére csak gondolatban tedd a névmást.')
+
+
+const quick=step('Miért kell még egy e?','Az *arbeiten* végéről levágod az -en részt. Marad az arbeit. Ha rögtön hozzátennéd az -st végét, nehéz lenne kimondani. A t után ezért egy e segít.\n*du arbeit + e + st* → du arbeitest (dolgozol)\n*er arbeit + e + t* → er arbeitet (dolgozik)\n*ihr arbeitet* → dolgoztok. A du, er vagy ihr továbbra is ugyanazt a személyt jelöli.')
+const hiss=step('Miért nincs még egy s?','A *wohnen* esetében du wohn + st = wohnst. A *tanzen* (táncolni) töve tanz, a z kiejtve „c”, a végén már hallasz egy sz hangot. Ilyen vég után a du mellé csak t kerül. *Du tanzt* = táncolsz. *Er tanzt* = táncol. A két alak azonos, a du és az er különbözteti meg őket.')
+const short=step('Mi történik, ha nincs -en a végén?','A *wandern* (túrázni) és a *googeln* (rákeresni valamire) végéről csak az n kerül le. Marad wander és googel. Én túrázom → *ich wandere*. Az -eln végű igéknél az ich alakból a belső e rendszerint kiesik. *googel → googl + e → ich google*. A du mellett megmarad → *du googelst*.')
+const have=step('Kinek van valamije?','Magyarul azt mondod, „van egy könyvem”. A könyv*em* végéből hallom, hogy az enyém. Németül azt mondod, *ich habe ein Buch*. Az ich habe együtt jelzi, hogy nekem van. Ezt a három alakot külön tanuld meg.\n*ich habe* – nekem van\n*du hast* – neked van\n*er hat / sie hat* – neki van\nA haben a szótári alak. Az er hat alakot az egyszerű végződési szabályból nem lehet kitalálni.')
+const help=step('Miért Leuten, ha az emberek szó Leute?','A *helfen* azt jelenti, segíteni. Kinek segítek? Embereknek. A németben a helfen mellé azt az alakot kell tenni, amit részes esetnek (Dativ) hívnak. Többes számban itt egy n jön a végére. *Leute → Leuten*. Az alt (idős) ilyenkor -en véget kap. *alten Leuten helfen* = idős embereknek segíteni.')
+const when=step('Hogyan választasz a helyet jelölő szavak közül?','*Wo?* Hol? → *in Berlin* (Berlinben).\n*Woher?* Honnan? → *aus Berlin* (Berlinből).\n*Wohin?* Hová? → *nach Berlin* (Berlinbe).\nMagyarul a városnév végén váltasz ragot. Németül a név elé teszel másik szót. Ez a minta a névelő nélkül használt városnevekre jó.')
+const table={}
+function note(keys,q,body){for(const k of keys.split('|'))table[k]=step(q,body)}
+note('morgen|heute Morgen|heute|gestern|gerade|jetzt','Melyik napra gondolsz?','*gestern* = tegnap, *heute* = ma, *morgen* = holnap. A reggel egy napszak, németül *der Morgen*. Ezért *heute Morgen* = ma reggel. A *jetzt* (most) és a *gerade* (éppen) a pillanatot jelöli. *Ich arbeite gerade.* Éppen dolgozom.')
+note('weil|weil ich nach Paris fahre','Mit változtat a „mert”?','*Ich fahre nach Paris.* Párizsba utazom. Miért nem vagyok itthon? *Weil ich nach Paris fahre.* Mert Párizsba utazom. A weil indítja az indokot, ebben a részben a személyhez igazított ige a végére kerül. A fahre végén az e marad, hiszen továbbra is én utazom.')
+note('ja|nein|nicht','Válaszolsz vagy egy állítást tagadsz?','Kérdés → *Kommst du?* Jössz? Egy szóval válaszolhatsz. *Ja.* Igen. *Nein.* Nem. Ha azt is elmondod, mit nem csinálsz, a mondatba *nicht* kerül. *Nein, ich komme nicht.* Nem, nem jövök.')
+note('da|drüben|da drüben|hier','Mire mutatsz rá?','Ahol állsz, az *hier* (itt). Ha rámutatsz valamire, mondhatod, hogy *da* (ott). A *drüben* azt teszi hozzá, hogy odaát. *Da drüben ist ein Haus.* Amott van egy ház. A két szó együtt egyetlen helyet jelöl.')
+note('bei|bei Google|bei Radio Nord|Google|Siemens|Radio Nord','Kinek dolgozol?','A magyar „Google-nél” végén van a -nél. Németül a cég neve elé tedd a *bei* szót. *Ich arbeite bei Google.* A Google-nél dolgozom. Ha munkahelyet váltasz, csak a nevet cseréld ki. *Ich arbeite bei Siemens.* A Siemensnél dolgozom.')
+note('zwei|drei|fünf|elf|vierundzwanzig','Miért ilyen sorrendben mondod a számot?','A kis számokat külön tanuld meg. *zwei* = kettő, *drei* = három, *fünf* = öt, *elf* = tizenegy. A 24 magyarul húsz meg négy. Németül fordítva, négy meg húsz → *vier + und + zwanzig*. Egybeírva *vierundzwanzig*.')
+note('zwei Brüder|der Bruder / die Brüder|der Bruder','Miért változik meg az u?','Magyarul egy fiútestvér és két fiútestvér. Németül a szám után is többes alakot használsz. *der Bruder* = a fiútestvér, *die Brüder* = a fiútestvérek. Ezt a párt együtt tanuld meg, az u → ü váltás nem minden szónál történik meg. A zwei már jelzi, hányan vannak → *zwei Brüder*.')
+note('mein|meinen|sein|meine|Ihre|dein','Kinek a dolgáról beszélsz?','Az én apám → *mein Vater*. A te apád → *dein Vater*. Az ő apja, ha egy férfiról mesélsz → *sein Vater*. Második lépésként nézd meg, mi az övé. A die Freundin mellett e kerül a végére → *meine Freundin* (a barátnőm), *Ihre Freundin* (az Ön barátnője). Ha apámat látom, a der Vater miatt ein → einen mintára mein → *meinen Vater*. A sein igeként azt is jelenti, hogy lenni.')
+note('ein Mann|Ist das ein Mann?','Mit jelent itt a das?','*Das ist ein Mann.* Ez egy férfi. Itt a das önállóan mutat rá valakire, azt jelenti, hogy „ez”. A Mann szó továbbra is der csoportú. Az ist (van) után megnevezed, ki az illető, így *ein Mann* marad. Kérdésben az ist előremegy → *Ist das ein Mann?* Ez egy férfi?')
+note('war|ist','Hol van a „van” a magyar mondatban?','„Péter fáradt.” Magyarul itt elhagyjuk a „van” szót. Németül kell az ige → *Peter ist müde*. Tegnapról beszélve → *Peter war müde*. Péter fáradt volt. A *sein* (lenni) rendhagyó, ezért együtt jegyezd meg → *er ist* (ő van), *er war* (ő volt), *ich war* (én voltam).')
+note('ich kann|können / kann','Mit tudsz megtenni?','A *können* azt fejezi ki, hogy képes vagy valamire. Az „én tudok” külön megtanulandó alakja *ich kann*. Mit tudok? *schwimmen* = úszni. Csak a kann igazodik hozzám, az úszni a végén marad → *Ich kann schwimmen.* Tudok úszni.')
+note('Öffnen Sie das Fenster!|öffnen / Öffnen Sie!','Kinek szól a kérés?','Ha magázol valakit, az „Ön” németül *Sie* (zí). Az *öffnen* jelentése kinyitni. „Ön kinyitja” → *Sie öffnen*. Ha megkéred rá, cseréld meg a sorrendet → *Öffnen Sie!* Nyissa ki! Mit? Az ablakot. A das Fenster alakja itt változatlan → *Öffnen Sie das Fenster!*')
+note('einer|einem','Miért nem elég az ein?','Két gyakori helyzetben egy másik szóalak kell, a neve részes eset (Dativ). A *zu* után mindig ez jön. *das Fußballspiel → ein Fußballspiel → zu einem Fußballspiel* (egy focimeccsre). Az in után is ez kell, ha azt mondod, hol vagy. *die Bar → eine Bar → in einer Bar* (egy bárban). Itt a der és a das mellé einem, a die mellé einer kerül.')
+note('wo|woher|nach|nach Paris|in|aus|in Berlin|aus Berlin|Paris|Wien|Köln|Basel|Berlin|London|Frankfurt|Italien|Österreich|Süddeutschland',...when)
+note('was|wie|welche','Milyen adat hiányzik?','A dologra kérdezel → *Was hörst du?* Mit hallgatsz? A fajtájára → *Welche Musik hörst du?* Milyen zenét hallgatsz? A die Musik miatt itt welche kell. A módra → *Wie?* Hogyan? A német a nevedre is így kérdez → *Wie heißt du?* Hogy hívnak?')
+note('im|ins|im Kaffeehaus|die Schweiz','Ott vagy már, vagy oda mész?','*Das Kaffeehaus* = a kávéház. Hol vagyok? A hely megadásakor itt das helyett dem kell. *in dem → im Kaffeehaus* (a kávéházban). Hová megyek? *in das → ins Kaffeehaus* (a kávéházba). Svájc neve előtt die áll. A „hol?” mellett ebből der lesz → *in der Schweiz* (Svájcban).')
+note('zu|zu viel|zu Mittag','Mi áll a zu után?','A *zu* több dolgot jelenthet. *zu einem Spiel* = egy meccsre, itt a célt mutatja. *zu viel* = túl sok, itt azt jelzi, hogy több a kelleténél. A *zu Mittag essen* kifejezést egyben tanuld meg → ebédelni.')
+note('zu Hause|nach Hause','Otthon vagy hazafelé?','*Ich bin zu Hause.* Otthon vagyok. Hol? → *zu Hause*.\n*Ich gehe nach Hause.* Hazamegyek. Hová? → *nach Hause*. A Hause végi e ezekben a régi, rögzült kifejezésekben maradt meg. A ház önmagában *das Haus*.')
+note('und|aber|auch|aber auch','Hozzáadsz valamit vagy ellentétet jelzel?','*Deutsch und Englisch* = német és angol. Az *und* két dolgot kapcsol össze. *Ich lerne auch Englisch.* Angolul is tanulok. Az *auch* jelenti az „is” szót. Az *aber* egy fordulatot jelez. *Er spricht Deutsch, aber auch Englisch.* Németül beszél, de angolul is.')
+note('am|am Abend|am Wochenende|der Mittag|der Abend|das Wochenende|im Moment','Mikor történik?','A német több helyen külön szót tesz az idő elé. *der Abend* = az este, *am Abend* = este. *das Wochenende* = a hétvége, *am Wochenende* = hétvégén. Az *am* az an dem rövidítése. *im Moment* = jelenleg, itt az in dem rövidül. Ezeket a párokat együtt tanuld meg.')
+note('gern|sehr gern|nicht gern|sehr|wirklich','Hogyan mondod, hogy szeretsz valamit csinálni?','*Ich lese.* Olvasok. Tedd hozzá, hogy szívesen → *Ich lese gern.* Szeretek olvasni. *Sehr gern* = nagyon szívesen, *nicht gern* = nem szívesen. A *wirklich* azt emeli ki, hogy tényleg → *Liest du wirklich gern?* Tényleg szeretsz olvasni?')
+note('oft|viel|oft / viel / auch|manchmal|meistens|lange|jeden Tag','Milyen gyakran, mennyit vagy meddig?','*Ich lese oft.* Gyakran olvasok, akár csak tíz percet. *Ich lese viel.* Sokat olvasok, akár egyetlen nap alatt. *Ich lese lange.* Sokáig olvasok. Gyakoriságot jelöl a *manchmal* (néha), *meistens* (legtöbbször) és *jeden Tag* (minden nap) is. Az utóbbiban a der Tag az ismétlődő időt jelöli, ezért a den Tag mintájára jeden Tag lesz.')
+note('bis|bis elf Uhr|die Uhr','Hogyan jelölöd, meddig tart valami?','*elf* = tizenegy. Az időpontnál tedd utána az Uhr szót → *elf Uhr*, tizenegy óra. A magyar -ig a végére kerül, a német *bis* az elejére → *bis elf Uhr*, tizenegy óráig.')
+note('als|beruflich|der Kellner','Mit dolgozol?','*Was machen Sie beruflich?* Mivel foglalkozik? A beruflich jelzi, hogy a munkádról van szó. A magyar „pincérként” végén van a -ként. Németül tedd az *als* szót a foglalkozás elé → *Ich arbeite als Kellner.* Pincérként dolgozom. Itt nem kell a der.')
+note('mit|zusammen|Filme mit Jonas Berg','Együtt vagy valakivel?','*Wir lernen zusammen.* Együtt tanulunk. Ha megnevezed, kivel, a név elé *mit* kerül → *Ich lerne mit Anna.* Annával tanulok. A filmeknél *Filme mit Jonas Berg* olyan filmeket jelent, amelyekben ő szerepel.')
+note('schon / wieder|gleich|runter','Mit tesz hozzá egyetlen szó?','*Er kommt.* Jön. *Er kommt schon.* Már jön. *Er kommt wieder.* Újra jön. *Er kommt gleich.* Mindjárt jön. *Er kommt runter.* Lejön. Az első három kiegészítés az időről vagy ismétlődésről szól, a runter az irányt adja meg.')
+note('doch / oder?','Egyetértesz a tagadással?','*Du kommst nicht, oder?* Nem jössz, ugye? Az oder a végén megerősítést kér. Ha mégis mész, a tagadást így fordítod meg → *Doch, ich komme!* De igen, megyek!')
+note('alles|natürlich|heftig','Mit változtat a mondaton?','*Ich verstehe alles.* Mindent értek. Mit? → alles. *Natürlich verstehe ich das.* Persze, hogy értem. A natürlich itt a beszélő véleménye. *Es regnet heftig.* Hevesen esik. Hogyan? → heftig. Ezekben a példákban nem a személyhez kell igazítani ezeket a szavakat.')
+note('glücklich|wütend|weiß|klassisch / klassische','Egy név előtt áll a tulajdonság?','*Die Musik ist klassisch.* A zene klasszikus. A klassisch itt önmagában áll. *Klassische Musik* = klasszikus zene. Itt a die Musik elé kerül a tulajdonság, ezért kap e betűt. Az ist után az alapalakot használod → *Er ist glücklich* (boldog), *er ist wütend* (dühös), *das Hemd ist weiß* (az ing fehér).')
+note('alten Leuten helfen|Leuten|alt / alten',...help)
+note('Deutsch|Spanisch|Englisch|Deutsch / Englisch / Spanisch','Mit tanulsz, milyen nyelven beszélsz?','Magyarul „németül beszélek”. A németben itt elég a nyelv neve → *Ich spreche Deutsch.* Ha a nyelvet cseréled ki, az ige nem változik. *Ich spreche Englisch* (angolul beszélek), *ich spreche Spanisch* (spanyolul beszélek). A nyelv nevét itt nagybetűvel írd.')
+
+
+const phrases={
+'tennis spielen':'Tennis = tenisz, spielen = játszani. A német szó szerint „teniszt játszani” formában mondja, hogy teniszezni.',
+'fußball spielen':'Fußball = foci. A focizni két szó → Fußball spielen, szó szerint focit játszani.',
+'sport machen':'Sport = sport, machen = csinálni. A sportolni megfelelője itt két szó, Sport machen.',
+'schwimmen gehen':'Az úszni és a menni két külön ige. A gehen igazodik hozzád, a schwimmen a végére kerül → Ich gehe schwimmen. Úszni megyek.',
+'freunde treffen':'A treffen jelentése itt találkozni. Magyarul barátokkal, németül közvetlenül a barátokat nevezed meg, mit nélkül. Ich treffe Freunde.',
+'die u-bahn nehmen':'A nehmen jelentése itt közlekedési eszközt választani. A die U-Bahn a metró. A kettő együtt annyit tesz, hogy metróval menni.',
+'ein bad nehmen':'A das Bad egy fürdő. Az ein Bad nehmen egészben fürdőt venni. Az ein változatlan, mert a Bad a das csoportba tartozik.',
+'ski fahren':'A Ski síléc, a fahren itt haladni. A kettő együtt síelni. Mondatban a fahren változik, a Ski marad → Ich fahre Ski.',
+'ein buch lesen':'Mit olvasol? Egy könyvet. A das Buch miatt ein Buch marad akkor is, ha a könyvet olvasod.',
+'ein t-shirt tragen':'Mit viselsz? Egy pólót. A das T-Shirt miatt itt is ein marad. A tragen ruhánál viselni.',
+'gern pizza essen':'Az essen az evés, a Pizza az étel. A gern azt mutatja, hogy szívesen csinálod. Ich esse gern Pizza. Szeretek pizzát enni.'
+}
+const specials={
+'Der Hund beißt den Mann.':dog,'Den Hund beißt der Mann.':dog,'beißt':dog,
+'Er hat zwei Brüder.':[have,table['zwei Brüder']],
+'Hast du ein Tablet?':[have,ask,step('Miért ein Tablet?','A táblagép *das Tablet*. Mi az, amid van? Egy táblagép. A das csoportban az ein itt is ein marad. A du miatt hast kell, a kérdés miatt ez kerül előre.')],
+'Da drüben sehe ich einen Mann.':[table.da,order,role,object],
+'Morgen fahre ich nach Paris.':[order,when],
+'Basel liegt in der Schweiz.':[table.im],
+'Wir gehen zu einem Fußballspiel.':[table.einem],
+'Am Wochenende hilft er manchmal alten Leuten.':[order,help],
+'Am Abend trifft er oft Freunde im Kaffeehaus.':[order,table.im],
+'Er spricht natürlich Deutsch, aber auch Englisch und Spanisch.':[table.und,table.Deutsch],
+'Er fährt auch gern Ski und schwimmt viel.':[step('Hány dolgot csinál Hans?','Kettőt. Síel és úszik. Az *und* (és) után ugyanarról az emberről beszélsz, ezért az er szót elég egyszer kimondani. A fahren és a schwimmen viszont külön-külön az er alakját kapja. *gern* = szívesen, *viel* = sokat.')],
+'Wir joggen oft im Park und gehen auch oft schwimmen.':[step('Miért van három ige?','*Wir joggen* = kocogunk. *Wir gehen schwimmen* = úszni megyünk. Ugyanaz a csapat, ezért az und után elhagyhatod a második wir szót. A joggen és a gehen a mi alakja. A schwimmen azt mondja meg, mit megyünk csinálni.')],
+'Es regnet.':[step('Ki csinálja, ha esik?','Magyarul elég annyi, hogy „esik”. A német időjárásról szóló mondatban a ki helyére egy *es* kerül. Ezt nem kell külön lefordítanod. Az es ugyanazt az igealakot kapja, mint az er.')],
+'Nein, meine Freundin jobbt nicht im Moment.':[table.nein,table.mein,table.am],
+'Jobbt Ihre Freundin auch?':[table.mein,ask],
+'Was macht dein Bruder?':[table.dein,ask],
+'Ich arbeite bei Google.':[table.bei],'Er arbeitet bei Radio Nord.':[table.bei],
+'Sie geht sehr gern ins Fitnessstudio.':[table.gern,table.ins],
+'Er isst zu Mittag meistens Sushi.':[table.zu,table.oft],
+'Er sieht gern Filme mit Jonas Berg.':[table.mit,table.gern]
+}
+const pronouns=['ich','du','er','sie','es','wir','ihr','Sie','ich / er / sie']
+const verbs=verbList.map(v=>{
+ const {base,stem,root}=v
+ const extra=/[dt]$|[fg]n$|tm$/.test(stem)?'e':''
+ const du=root+extra+(/[sßxz]$/.test(root)?'t':'st')
+ return {...v,extra,forms:[base,(base.endsWith('eln')?stem.slice(0,-2)+'l':stem)+'e',du,root+extra+'t',stem+extra+'t']}
+})
+function verbSteps(d,h){
+ const tokens=norm(d).replaceAll('heissen','heißen').split(' ')
+ const v=tokens.map(t=>verbs.find(v=>v.forms.includes(t))).find(Boolean)
+ if(!v)return []
+ const {base,meaning,root,stem,forms,extra}=v
+ const pos=tokens.findIndex(t=>forms.includes(t)),f=tokens[pos]
+ const plural=tokens.includes('wir')||tokens.includes('und')&&/^(carla|timo|sarah)/.test(tokens[0])||d.includes('Sie')&&f===base||d==='sie gehen'
+ const i=phrases[norm(d)]?0:tokens.includes('ihr')?4:tokens.includes('du')?2:tokens.includes('ich')?1:plural?0:f===forms[3]&&tokens.length>1?3:forms.indexOf(f)
+ const isList=d.includes(' / '),isBase=i===0&&!plural
+ const reason=step('Miből indulsz ki?', '*'+base+'* = '+meaning+'. Ez a szótári alak. '+(isBase?'Ha csak a „mit csinálni?” kérdésre válaszolsz, ennyi elég. ':'')+'Vedd le a végéről a -'+base.slice(stem.length)+' részt. Marad *'+stem+'-*. Ezt a részt hívjuk tőnek.')
+ const lines=[reason,step('Mi alapján választasz végződést?','Először azt kérdezd, ki végzi a cselekvést. A magyar szó vége is segít. „Lakom” → én (ich), „laksz” → te (du), „lakik” → ő (er, sie vagy es), „laktok” → ti (ihr). Ha csak egy név áll ott, keresd az ő alakját, több névnél az ők alakját.')]
+ if(/^(Peter|Carla|Sarah|Timo|Magda)|Freundin|dein Bruder|Basel/.test(d))lines.push(names)
+ if(f===base&&tokens.length===1)lines.push(step('Miért lehet több jó fordítás?', 'Az alapalak és a mi, ők, Ön mellett használt alak itt egyformán néz ki. *'+base+'* önmagában a szótári alak. A *wir '+base+'* már azt mondja el, mit teszünk mi.'))
+ if(!i&&!isBase)lines.push(step('Miért pont ez az alak?',(tokens.includes('wir')?'A wir jelentése mi.':d.includes('Sie')?'A nagybetűs Sie itt magázás.':'Itt több emberről beszélsz.')+' A mi, ők és a magázó Ön mellett az alak itt megegyezik a szótári alakkal → *'+base+'*.'))
+ if(extra)lines.push(quick)
+ if(/[sßxz]$/.test(root))lines.push(hiss)
+ if(/e[rl]n$/.test(base))lines.push(short)
+ if(root!==stem)lines.push(change,step('Mi változik ennél a szónál?','Tanuld meg párban → *'+base+' – er '+forms[3]+'*. A du és az er mellett *'+stem+' → '+root+'*. Az ich és az ihr mellett az eredeti '+stem+' marad.'))
+ const formsText=['ich','du','er','ihr'].map((p,j)=>{
+ const s=j===0?forms[1].slice(0,-1):j===3?stem:root
+ const end=forms[j+1].slice(s.length)
+ return p+' → '+s+' + '+end+' = *'+p+' '+forms[j+1]+'*'
+ })
+ lines.push(step('Hogyan áll össze a szó?',(i>0&&!isList&&tokens.length>1?'Itt ezt keresd → '+['','én (ich)','te (du)','ő (er, sie, es)','ti (ihr)'][i]+'. ':'')+'A szokásos végek sorrendben -e, -st, -t, -t. Nézd meg, itt mi marad meg belőlük.\n'+formsText.join('\n')+'\nMi, ők, Ön → *wir, sie, Sie '+base+'*.'))
+ if(forms[2]===forms[3]||forms[3]===forms[4])lines.push(step('Elég csak a szó végét nézned?',forms[2]===forms[3]?'A *du '+forms[2]+'* és az *er '+forms[3]+'* ugyanúgy hangzik az ige helyén. A du vagy az er dönti el, kiről van szó.':'Az *er '+forms[3]+'* és az *ihr '+forms[4]+'* igéje azonos. A személyt a mellette álló szó vagy a magyar feladat árulja el.'))
+ return lines
+}
+function build(d,h){
+ if(/^(neu|ein.* (neu|schön|intelligent)|-er|intelligent|schön|das Adjektiv)/.test(d))return adjective(d)
+ if(/^(ein(e)? |Ich sehe |d(er|ie|as) )/.test(d)&&nouns[d.split(' ').pop()]&&d!=='ein Mann')return nounSteps(d)
+ if(/arbeitete|gearbeitet|Perfekt|Präteritum|^ge-/.test(d))return [past,pastBuild]
+ if(/^(der|die|das|der Artikel|das Nomen|ein|eine)$/.test(d))return [group,one,object]
+ if(/^(einen|den|einen Mann|der Nominativ|der Akkusativ)$/.test(d))return [group,role,object,step('Hogyan mondod, hogy „látok egy férfit”?','A férfi *der Mann*. Egy férfi → *ein Mann*. Kit látok? A der csoport miatt ein → einen. A látok németül ich sehe. Együtt → *Ich sehe einen Mann.*')]
+ if(/^(ich habe|haben|hat \/ hast|habe|er hat)$/.test(d))return [have,past]
+ if(pronouns.includes(d))return [person,regular,sie,step('Miért es?', 'A *das Fenster* helyett mondhatod, hogy *es*. Das Fenster ist neu. Es ist neu. Az ablak új. Új. Az es itt az ablakra utal.')]
+ if(/^(-|komm-|leb-|das Verb|das Präsens|der Infinitiv|der Stamm|die Endung|die finite)/.test(d))return [person,regular,step('Mit jelentenek ezek a nevek?','A *wohnen* (lakni) egy ige, németül Verb. A szótári alak neve Infinitiv. A *wohn-* a tő (Stamm). A *du wohnst* végén az -st a végződés (Endung). A személyhez már hozzáigazított wohnst a ragozott igealak (finite Verbform). A jelen idő neve Präsens.'),...['-est','-et'].includes(d)?[quick]:d.includes('-n')||d.includes('-ern')?[short]:[]]
+ if(/^(es regnet|regnen)[.]?$/i.test(d))return [...specials['Es regnet.'],step('Honnan jön az -et?', 'A *regnen* jelentése esni, ha az esőről beszélünk. Levesszük az -en részt → regn. Az es mellé t kell. A gn után közbeiktatunk egy e betűt a kiejtés miatt → *regn + e + t*. Együtt *Es regnet.* Esik az eső.')]
+ if(d==='ich / er / sie')return [person,regular,sie]
+ if(d==='ein Mann')return [group,one,table[d]]
+ if(d==='sie gehen')return [person,regular,sie,step('Melyik illik a „mennek” szóhoz?','A gehen jelentése menni. Egy nő esetén *sie geht*, több embernél *sie gehen*. A magyar többes szám dönti el, melyikre van szükséged.')]
+ if(d==='doch / oder?')return [table[d],ask]
+ if(d==='die Schweiz')return [group,table.im,step('Miért nem egyszerűen in Schweiz?','Az országok többsége névelő nélkül áll → *in Italien* (Olaszországban). Svájc kivétel. Együtt jegyezd meg → *die Schweiz*, *in der Schweiz*.')]
+ if(d==='die Straße / die Strasse'||d==='heißen / heissen')return [step('Miért látod kétféleképpen leírva?','Németországban és Ausztriában *Straße* (utca) és *heißen* (valahogy hívják). Svájcban a ß helyén ss áll → *Strasse*, *heissen*. Ugyanazt jelentik. A ß kiejtése magyar sz.'),...d.startsWith('die')?[group]:verbSteps(d,h)]
+ if(d.startsWith('der Tag /')||d.startsWith('das E-Book /')||/^die (Freunde|Leute|Kriminalromane|Filme)$/.test(d)){
+ const pair={'die Freunde':'der Freund → die Freunde','die Leute':'egy ember → ein Mensch, emberek → Leute','die Filme':'der Film → die Filme','die Kriminalromane':'der Kriminalroman → die Kriminalromane'}[d]||d.replace(' / ',' → ')
+ return [step('Egy vagy több?', '*'+pair+'*. Az első egyet jelöl, a második többet. A Leute szót eleve több emberre használjuk.'),step('Miért die?','Egyetlen dolognál a die a nőnemet mutathatja. Több dolog megnevezésekor mindhárom csoporthoz die jár. A szó végét külön tanuld meg, például *der Film → die Filme*, de *das E-Book → die E-Books*.')]
+ }
+ const result=[...(specials[d]||[])]
+ if(table[d])result.push(table[d])
+ if(d==='weil'||d.startsWith('weil '))result.unshift(order)
+ if(d==='meinen')result.unshift(role)
+ if(['mein','meinen','meine','dein','Ihre','sein','einer','einem'].includes(d))result.unshift(group,one)
+ if(d==='wo'||d==='woher'||d==='was'||d==='wie'||d==='welche')result.push(ask)
+ if(d==='alten Leuten helfen')result.push(...verbSteps('helfen',h))
+ if(d==='Öffnen Sie das Fenster!')result.push(object)
+
+ if(['Wien','Basel','Köln','Berlin','Paris','London','Frankfurt','Österreich','Italien','Süddeutschland'].includes(d))result.push(step('Hogyan használod ezt a nevet?', '*in '+d+'* → hol vagyok?\n*aus '+d+'* → honnan jövök?\n*nach '+d+'* → hová utazom? A név mindháromszor azonos.'))
+ if(/^d(er|ie|as) [^ ]+$/.test(d)){
+ const [a,n]=d.split(' '),det=a==='die'?'eine':'ein'
+ return [...result,group,step('Mit használhatsz fel ebből később?','*'+d+'* → a '+a+' csoportba tartozik. '+(/Sport|Tennis|Badminton|Fußball$|Physik|Chemie|Medizin|Musik|Schweiz|Leute/.test(n)?'A szótári névelőt nem kell minden mondatban kimondani. Például *Ich spiele Tennis* (teniszezem), *ich studiere Medizin* (orvostanhallgató vagyok).':'Amikor csak egyet nevezel meg, '+a+' helyett '+det+' kell → *'+det+' '+n+'*. Ha már tudjuk, melyikről van szó, visszatér a *'+a+'*.')),one]
+ }
+ if(phrases[norm(d)])result.push(step('Miért több szó magyarul vagy németül?',phrases[norm(d)]))
+ if(d.endsWith('?'))result.push(ask)
+ if(d==='Und was machen Sie beruflich?')result.push(table.beruflich)
+ if(d.includes('im Stadtzentrum'))result.push(table.im)
+ if(d==='Er studiert Medizin.'||d==='Ich studiere Physik.')result.push(step('Miért nincs itt a die?', 'A szótárban *die Medizin* és *die Physik* áll. Amikor azt mondod meg, mit tanulsz az egyetemen, a szak nevét névelő nélkül tedd a studieren mellé. *Ich studiere Medizin.* Orvosnak tanulok.'))
+ if(/^(Wo|Und wo)|aus (Wien|Süddeutschland|London)|in Berlin/.test(d))result.push(when)
+ if(d.includes('heiß')||d.includes('heißen'))result.push(step('Miért nem szó szerint fordítjuk a „hívnak” szót?', 'Magyarul azt kérdezed, hogy téged hogyan hívnak. Németül te vagy az, aki a nevet viseli. Ezért *Wie heißt du?* A válaszban már magamról beszélek → *Ich heiße Anna.* Annának hívnak.'))
+ if(d.includes('U-Bahn')&&d.includes('nimmt'))result.push(step('Miért a nehmen kell ide?',phrases['die u-bahn nehmen']))
+ if(d.includes('drei Tage'))result.push(step('Miért Tage?', 'Egy nap → der Tag. Több nap → die Tage. A német a három után is megtartja a többes alakot → *drei Tage*. Itt az egész kifejezés a „meddig?” kérdésre válaszol.'))
+ if(/gern/.test(d)&&!result.length)result.push(table.gern)
+ if(/^(Sie |sie )/.test(d))result.push(sie)
+ if(d==='Sie spielen Tennis.'||d==='Sie spielt Tennis.')result.push(step('Miért kell a spielen?',phrases['tennis spielen']))
+ if(d.includes('spielen Fußball'))result.push(step('Miért kell a spielen?',phrases['fußball spielen']))
+ if(d==='Er trägt ein T-Shirt.')result.push(step('Mit visel?',phrases['ein t-shirt tragen']))
+ if(d==='Sie liest ein Buch.')result.push(step('Miért ein?',phrases['ein buch lesen']))
+ if(d==='er fährt Ski'||d==='ich fahre Ski')result.push(step('Mit jelent a Ski a fahren mellett?',phrases['ski fahren']))
+ if(!table[d]&&!dog.includes(result[0])&&!d.startsWith('Hast'))result.push(...verbSteps(d,h))
+ if(result.length)return [...new Set(result)]
+ return [step('Honnan tudod, hogy ez egy név?',d==='Herr'||d==='Maier'?'A Herr jelentése úr, a Maier családnév. Magyarul Maier úr, németül megfordul → *Herr Maier*. Ha róla beszélsz, egy emberről van szó.':'A példában a név megmondja, kiről van szó. A nevet egyben jegyezd meg. A nagy kezdőbetű önmagában kevés a felismeréshez, mert a tárgyak nevét is nagybetűvel írjuk.'),names,step('Hogy próbáld ki?', '*'+(d==='Herr'?'Herr Maier':d.split(' / ')[0])+' wohnt hier.* Egy ember lakik itt, ezért a wohnen végéről levesszük az -en részt, és t kerül a helyére.')]
+}
+
+
+
+const chapters=[
+ [[group,one],[person,regular],dog,[group,one,role,object],adjective('ein neues Fenster'),[order,ask,table.weil],[table.heute,past,pastBuild]],
+ [[person,regular],[ask,step('Hogyan válaszolj?','*Wo wohnst du?* Hol laksz? A kérdező téged szólít meg. Amikor magadról válaszolsz, a du helyére ich kerül. Ezzel együtt az -st helyett -e kell → *Ich wohne in Berlin.* Berlinben lakom.'),when],[names,person,regular],[person,sie,regular],[person,regular,step('Próbáld meg előbb magadtól','A trinken jelentése inni. Hogyan mondod, hogy „ti isztok”? Először keresd meg a „ti” szót → ihr. Vedd le az -en végét → trink. Az ihr mellett t kell → *ihr trinkt*.')]],
+ [[person,regular,quick],[person,regular,hiss],[person,short],[person,change,...verbSteps('er spricht').slice(-2)],[names,...build('Er fährt auch gern Ski und schwimmt viel.'),step('És az úszás?', 'A schwimmen töve schwimm. Ennél nincs betűcsere, csak hozzáteszed a t végződést → *er schwimmt*. Együtt → *Er fährt auch gern Ski und schwimmt viel.* Szívesen síel is, és sokat úszik.')],[order,...build('Am Wochenende hilft er manchmal alten Leuten.'),step('Rakd össze az egészet','Mikor? Am Wochenende. Mit csinál? Hilft. Ki? Er. Milyen gyakran? Manchmal. Kinek? Alten Leuten.\n*Am Wochenende hilft er manchmal alten Leuten.* Hétvégén néha idős embereknek segít.')]]
 ]
-const miniExamples=`morgen heute gestern gerade jetzt|Ich arbeite heute. – Ma dolgozom. A heute helyére kerülhet morgen (holnap), gerade (éppen most) vagy jetzt (most). Ha tegnapról mesélsz, az ige is múlt időbe kerül. Gestern habe ich gearbeitet. – Tegnap dolgoztam.
-heute_Morgen|Heute Morgen – ma reggel. A nagybetűs Morgen itt napszak. A kisbetűs morgen önmagában holnapot jelent.
-nach nach_Paris nach_Hause zu_Hause|Hová mész? Nach Paris – Párizsba. Nach Hause – haza. Hol vagy már most? Zu Hause – otthon. Az utolsó kettő között ugyanaz a különbség, mint a „hazamegyek” és az „otthon vagyok” között.
-bei bei_Google bei_Radio_Ö24|Ich arbeite bei Google. – A Google-nél dolgozom. Hol dolgozom? A cég nevét a bei után mondom ki. Magyarul a név végére kerül a „-nél”.
-da drüben da_drüben hier runter|Hier – itt, ahol állok. Da – ott, ahová mutatok. Da drüben – ott túl, például az út másik oldalán. A runter már irányt jelöl, lefelé.
-nicht nein ja|Kommst du? – Jössz? Ha csak válaszolsz, ja (igen) vagy nein (nem). Ha egész mondatot mondasz, a tagadáshoz nicht kell. Ich komme nicht. – Nem jövök.
-gern nicht_gern sehr sehr_gern|Ich schwimme gern. – Szeretek úszni. Ha nagyon szeretek, sehr gern. Ha nem szeretek, nicht gern. Az úszást jelentő szó végig ugyanaz marad.
-oft manchmal meistens lange viel zu_viel|Wie oft? – Milyen gyakran? Manchmal – néha, oft – gyakran, meistens – legtöbbször. Wie lange? – Mennyi ideig? Lange – sokáig. Wie viel? – Mennyi? Viel – sok, zu viel – túl sok.
-zwei drei fünf elf vierundzwanzig bis bis_elf_Uhr|Két testvér – zwei Brüder. Magyarul a szám után egyes számban marad a testvér, németül többesbe kerül. A drei 3, a fünf 5, az elf 11. Bis elf Uhr – tizenegy óráig. A 24 sorrendje németül négy és húsz, vagyis vierundzwanzig.
-wo woher was wie welche|Wo wohnst du? – Hol laksz? Woher kommst du? – Honnan jössz? A wo helyet kér, a woher kiindulópontot. A was egy dolgot kérdez (mi?), a wie a módját (hogyan?), a welche egy választást (melyik vagy melyek?).
-in aus ins im im_Kaffeehaus in_Berlin aus_Berlin zu|Hol vagy? In Berlin – Berlinben, im Kaffeehaus – a kávéházban. Honnan jössz? Aus Berlin – Berlinből. Hová mész? Ins Kino – a moziba, zu Peter – Péterhez. Az im az in dem, az ins az in das rövidítése.
-am am_Abend am_Wochenende zu_Mittag im_Moment jeden_Tag|Mikor? Am Abend – este. Am Wochenende – hétvégén. Az am az an dem rövidítése. Más időpontokhoz más kifejezés tartozik. Zu Mittag – ebédre, im Moment – pillanatnyilag, jeden Tag – mindennap. Ezeket egyben érdemes felidézni.
-und aber auch aber_auch zusammen mit|Peter und Julia – Péter és Júlia. Peter mit Julia – Péter Júliával. Ha együtt csinálják, azt a zusammen fejezi ki. Peter kommt, aber Julia kommt auch. – Péter jön, de Júlia is jön. Az auch magyarul az „is”.
-glücklich wütend weiß heftig alt|Er ist glücklich. – Boldog. Milyen ő? A glücklich helyére jöhet a wütend (dühös) vagy az alt (idős). A weiß színként fehér. A heftig erősséget fejez ki, például heftiger Regen – heves eső.
-wirklich natürlich gleich alles|Kommst du wirklich? – Tényleg jössz? Natürlich! – Persze! Ich komme gleich. – Mindjárt jövök. Ha azt mondod, alles ist bereit, az egész mondat azt jelenti, hogy minden készen áll.
-als beruflich Herr|Was machen Sie beruflich? – Mivel foglalkozik? Ich arbeite als Kellner. – Pincérként dolgozom. Az als után a foglalkozást mondod ki. Ha a másikat a vezetéknevén szólítod meg, a Herr a név elé kerül. Herr Maier – Maier úr.
-Deutsch Englisch Spanisch|Ich lerne Deutsch. – Németül tanulok. Mit tanulok? A nyelvet. Ha az utolsó szót Englisch vagy Spanisch alakra cseréled, angolul vagy spanyolul tanulsz. A magyar „-ul” vagy „-ül” itt nem kap külön német szót.
-Paris Berlin Wien London Frankfurt Köln Süddeutschland Basel Italien Österreich|Hol? In Wien – Bécsben. Honnan? Aus Wien – Bécsből. Hová? Nach Wien – Bécsbe. A hely nevét mindháromban ugyanúgy írod. Csak az előtte lévő szó változik.
-Google Siemens Radio_Ö24|Er arbeitet bei Siemens. – A Siemensnél dolgozik. Az utolsó helyre másik cég vagy rádió neve is kerülhet. A bei marad, mert azt mondod meg, kinél dolgozik.
-ich du er sie es wir ihr Sie|Ich – én mondom magamról. Du – egy embert tegezek. Er, sie, es – egyvalakiről vagy egy dologról beszélek. Wir – én is köztük vagyok. Ihr – több embert tegezek. Sie kommen jelentheti azt is, hogy „ők jönnek”, és azt is, hogy „Ön jön”. A helyzet dönti el.
-dein Ihre meine mein meinen sein|Kinek a testvére? Mein Bruder – az én testvérem. Dein Bruder – a te testvéred. Sein Bruder – az ő testvére, például Hansé. Kit látok? Meinen Bruder – a testvéremet. A Freundin előtt meine Freundin vagy udvariasan Ihre Freundin áll. A sein igeként azt is jelenti, hogy lenni.
-einer einem|Zu einem Spiel – egy meccsre. Zu einer Freundin – egy barátnőhöz. A zu után az ein a der és das csoportban einem lesz, az eine pedig einer. Önállóan az einer egy embert is jelenthet, például „egyikük”.
-ist war|Er ist hier. – Itt van. Er war hier. – Itt volt. Ki? Ugyanaz az ember. Mikor? Az ist a jelenre, a war a múltra utal.
-haben habe er_hat|Ich habe ein Tablet. – Van egy táblagépem. Er hat ein Tablet. – Van egy táblagépe. Kinek van? Nekem vagy neki. Németül a haben változik, magyarul a táblagép végén hallod, kié.
-ich_kann|Ich kann kommen. – Tudok jönni. Mi az, amire képes vagyok? Jönni. A kann már jelzi, hogy én tudok valamit, így a kommen a mondat végén szótári alakban marad.
-zwei_Brüder|Egy fiútestvér – ein Bruder. Két fiútestvér – zwei Brüder. A németben a szám mellett a szó belseje is jelzi, hogy többen vannak. Az u helyén ü áll.
-Leuten alten_Leuten_helfen|Die Leute – az emberek. Kiknek segítek? Den Leuten – az embereknek. A helfen után a „kinek?” kérdést tesszük fel. Az n itt nagyjából azt jelzi, amit magyarul a „-nek”.
-Filme_mit_Michael_Keaton|Milyen filmek? Olyanok, amelyekben Michael Keaton játszik. A mit szó szerint „-val, -vel”. Itt azt jelöli, hogy ő szerepel a filmekben.`
-const lookup=new Map()
-for(const line of miniExamples.split('\n')){
- const [keys,detail]=line.split('|')
- for(const k of keys.split(' '))lookup.set(k.replaceAll('_',' '),detail)
+function render(title,steps){
+ const rich=s=>escapeText(s).replace(/\*([^*]+)\*/g,'<strong>$1</strong>').replaceAll('\n','<br>')
+ return '<details class="plain"><summary>'+escapeText(title)+'</summary><div class="simple">'+[...new Set(steps)].map(([q,a],i)=>'<p><b>'+(i+1)+'. '+escapeText(q)+'</b>'+rich(a)+'</p>').join('')+'</div></details>'
 }
-function explain(de,hu){
- const t=de.replace(/[.!?]$/,'')
- if(t==='Er fährt auch gern Ski und schwimmt viel')return lessonsInPlainWords[2][4]+'|Az auch jelentése „is”. Itt azt jelzi, hogy a síelés is azok közé a dolgok közé tartozik, amelyeket Hans szeret.'
- if(t.startsWith('Wir joggen'))return 'Kik futnak? Mi. Kik járnak úszni? Ugyanazok az emberek. Ezért a joggen és a gehen is a wir szóhoz igazodik. Az und után nem kell megismételni a wir szót.|A schwimmen gehen együtt azt jelenti, hogy úszni menni. A gehen jelzi, kik mennek, a schwimmen pedig azt, hogy mit csinálni mennek.'
- if(t==='Ich arbeite bei Google')return lessonsInPlainWords[0][6].split('|')[0]+'|'+lookup.get('bei')+'|Ha most dolgozol, akkor is ich arbeite. Ha ez az állandó munkahelyed, akkor is ich arbeite. A mondat önmagában nem árulja el, hogy éppen dolgozol-e.'
- if(lookup.has(t))return lookup.get(t)
- const exact={
- 'hat / hast':'Er hat Zeit. – Van ideje. Hast du Zeit? – Van időd? A hat az ő alakja, a hast a te alakod. A kérdésben a hast előre kerül.',
- 'können / kann':lookup.get('ich kann'),'ich / er / sie':lookup.get('ich'),
- 'klassisch / klassische':'Die Musik ist klassisch. – A zene klasszikus. Ha közvetlenül a zene elé teszed a tulajdonságot, végződést kap. Klassische Musik – klasszikus zene.',
- 'schon / wieder':'Er kommt schon. – Már jön. Er kommt wieder. – Újra jön. A schon azt jelzi, hogy már most történik, a wieder azt, hogy korábban is megtörtént.',
- 'doch / oder':'Du kommst nicht? – Nem jössz? Doch! – De igen! A doch itt megfordítja a tagadást. Du kommst, oder? – Jössz, ugye? Az oder a végén megerősítést kér.',
- 'alt / alten':lookup.get('Leuten'),'oft / viel / auch':lookup.get('oft')+'|Az auch egy további dolgot kapcsol hozzá. Ich auch. – Én is.',
- 'Deutsch / Englisch / Spanisch':lookup.get('Deutsch'),
- 'die Straße / die Strasse':'Mindkettő ugyanazt jelenti, „az utca”. Németországban és Ausztriában Straße, Svájcban Strasse az írásmód. Mindkettőben magyar sz hangot hallasz.',
- 'heißen / heissen':'Wie heißen Sie? – Hogy hívják Önt? Svájcban a ß helyén ss áll. Ezért a heissen ugyanazt jelenti és ugyanúgy hangzik.',
- 'studiert / jobbt':'Er studiert. – Egyetemen tanul. Er jobbt. – Alkalmi munkát vállal. Mindkettőben ő csinál valamit, ezért a studier és a jobb végére is t kerül.',
- 'ein Bad nehmen':'A nehmen önmagában azt is jelenti, hogy elvenni. Mit jelent a Bad mellett? Együtt azt, hogy fürödni. Ich nehme ein Bad. – Megfürdöm.',
- 'das Sushi':'A das mutatja, melyik csoportba tartozik a szó. Ha egyszerűen az étel fajtáját mondod meg, a névelő elmaradhat. Ich esse Sushi. – Szusit eszem.',
- 'es regnet':verbHelp('es regnet'),
- 'Ich sehe den Tisch':lessonsInPlainWords[0][2].split('|')[1]+'|Az asztallal ugyanez történik. Mit látok? Az asztalt. Ezért lesz der Tisch helyett den Tisch.',
- 'den Mann':lessonsInPlainWords[0][2],
- 'der Bruder / die Brüder':lookup.get('zwei Brüder'),
- 'Hast du ein Tablet':'Van táblagéped? A válasz igen vagy nem lehet, ezért a hast kerül előre. Kinek van? Neked. Ezt jelöli a du. Mit birtokolsz? Egy táblagépet. A das Tablet az „egy” szóval ein Tablet marad, mert semlegesnemű.',
- 'Öffnen Sie das Fenster':'Mit kérsz a másik embertől? Hogy nyissa ki az ablakot. Az Öffnen a kérés elejére kerül. A Sie azt mutatja, hogy magázod a másikat. A kettő együtt „nyissa ki”. Mit nyisson ki? Az ablakot. A das változatlan marad.',
- 'weil ich nach Paris fahre':'Miért nem tudsz jönni? Mert Párizsba utazol. A weil indítja az indokot. Utána jön, ki utazik (ich), hová (nach Paris), végül az, hogy mit csinál (fahre).|Önállóan Ich fahre nach Paris. A weil után viszont ich nach Paris fahre. Az ige a végére költözött.',
- 'Sie geht sehr gern ins Fitnessstudio':'Ki jár edzőterembe? Egy nő. Ha magáznál valakit, Sie gehen állna itt. A geht végén lévő t mutatja, hogy most egyetlen emberről mesélsz.|A sehr gern azt jelenti, hogy nagyon szívesen. Az ins az in das rövidítése. Hová jár? Az edzőterembe.',
- 'Ski fahren':'Mit csinálsz? Síelsz. A két szó együtt adja ezt a jelentést. Az ich fahre Ski mondatban a fahren változik, és a Ski utána kerül.'
+function panel(d,h,title='Miért így van?'){
+ const steps=build(d,h)
+ const meaning=String(h).split('\n')[0]
+ if(steps.length===1){
+ const [q,a]=steps[0]
+ const pieces=a.split(/(?<=\.) (?=[A-ZÁÉÍÓÖŐÚÜŰ])/u)
+ if(pieces.length>1&&!pieces[0].endsWith('?'))steps.splice(0,1,step(q,pieces.shift()),step('Hogyan használod?',pieces.join(' ')))
  }
- if(exact[t])return exact[t]
- if(/^(komm-|leb-)/.test(t))return lessonsInPlainWords[1][0]
- if(/^(der Tag|das E-Book) /.test(t))return 'Az első alak egyet jelent. A másodikban már többről van szó. A névelő die lesz, és a főnév is kap egy végződést. '+(t.startsWith('der')?'Ein Tag – egy nap. Zwei Tage – két nap.':'Ein E-Book – egy e-könyv. Zwei E-Books – két e-könyv.')
- if(/^(das Verb|das Präsens|der Infinitiv|der Stamm|die Endung|die finite)/.test(t))return 'Trinken – inni. Ez az ige (Verb) szótári alakja (Infinitiv). A trink a szótő (Stamm). Az ihr trinkt végén a t a végződés (Endung). A trinkt a „ti” szóhoz igazított alak (finite Verbform).|Mikor isztok? Most vagy rendszeresen. Mindkettőt ugyanazzal a jelen idővel (Präsens) mondhatod el.'
- if(/^(der Sport|das Tennis|das Badminton|der Fußball|die Physik|die Chemie|die Medizin|die Musik)/.test(t))return 'A szótár a névelőt is mutatja, hogy később tudd, melyik csoporthoz tartozik a szó. Ha általánosságban mondod, mivel foglalkozol, a névelő gyakran elmarad.|'+(/Physik|Chemie|Medizin/.test(t)?'Ich studiere '+t.split(' ')[1]+'. – Ezt a tantárgyat tanulom az egyetemen.':t==='die Musik'?'Ich höre Musik. – Zenét hallgatok.':t==='der Sport'?'Ich mache Sport. – Sportolok.':'Ich spiele '+t.split(' ')[1]+'. – Ezt a sportot űzöm.')
- if(t==='die Schweiz')return 'Sok országnév előtt nincs névelő, de Svájcot a die szóval együtt tanulod. Hol van Bázel? In der Schweiz – Svájcban. Az in után itt a helyet mondod meg, ezért a die alakból der lesz.'
- if(t==='öffnen / Öffnen Sie')return exact['Öffnen Sie das Fenster']
- if(t.includes(' / ')&&verbHelp(t.split(' / ')[0]))return t.split(' / ').map(s=>verbHelp(s)).filter(Boolean).join('|')
- if(/^(Der Hund|Den Hund|beißt)/.test(t))return lessonsInPlainWords[0][2]
- if(/^(Ich sehe (den|die|das|ein)|ein(en|e)? |Ist das|Da drüben)/.test(t)&&!/ (neue\w*|schönes|intelligente) /.test(t)&&!t.includes(' lesen')&&!t.includes(' tragen')&&!t.includes(' nehmen')){
- const noun=t.split(' ').pop(),article=/^(Tisch|Hund|Mann|Laptop)$/.test(noun)?'der':/^(Tür|Frau)$/.test(noun)?'die':'das'
- return 'Ebből indulj ki: '+article+' '+noun+'. '+(/sehe|einen/.test(t)?'Kit vagy mit látok? A „'+hu+'” kifejezésben ezt magyarul a szó végi t mutatja. '+(article==='der'?'Ennél a szónál a der helyett den, az ein helyett einen áll. A '+noun+' változatlan.':'A '+article+' csoportban ilyenkor ugyanaz marad a névelő. A magyar t miatt németül nem kell plusz betűt írni.'):'Most csak megnevezed, mi vagy ki ez. Ha egyet említesz, a '+article+' helyére '+(article==='die'?'eine':'ein')+' kerül.')+'|Ha mindketten tudjátok, pontosan melyikről van szó, magyarul „a” vagy „az” áll előtte. Ha most említed először, gyakran „egy” kerül elé.'
- }
- if(/^(neu|ein.* (neu|schön|intelligent)|-er|intelligent|schön)/.test(t))return lessonsInPlainWords[0][4]+'|Ugyanez érvényes más tulajdonságokra is. Die Frau → eine intelligent<strong>e</strong> Frau. Das Haus → ein schön<strong>es</strong> Haus.'
- if(/^(Ich habe gearbeitet|ich habe gearbeitet|arbeitete|gearbeitet|ge-|das Perfekt|das Präteritum)/.test(t))return lessonsInPlainWords[0][6]
- if(/^(Morgen |weil|Hast |Öffnen |öffnen)/.test(t))return lessonsInPlainWords[0][5]
- if(t==='Er hat zwei Brüder')return lookup.get('er hat')+'|'+lookup.get('zwei Brüder')
- if(/^(der Nominativ|der Akkusativ|den)$/.test(t))return lessonsInPlainWords[0][2]
- if(/^(der Artikel|das Nomen|das Adjektiv)$/.test(t))return 'Ein neuer Tisch – egy új asztal. Mit nevezel meg? A Tisch a főnév (Nomen). Milyen az asztal? Új. A neuer a melléknév (Adjektiv). Az előtte lévő ein a névelő (Artikel).'
- if(t==='die U-Bahn nehmen')return 'A die U-Bahn a metrót jelenti. A nehmen itt a közlekedési eszköz választását fejezi ki. Ich nehme die U-Bahn. – Metróval megyek.'
- if(t==='die U-Bahn')return 'Die U-Bahn – a metró. A die a névelő, az U-Bahn a közlekedési eszköz neve. Ha azt mondod, hogy metróval mész, a die megmarad. Ich nehme die U-Bahn.'
- if(/^(der|die|das) /.test(t)){
- const [a,...rest]=t.split(' '),noun=rest.join(' '),many=['Freunde','Filme','Kriminalromane','Leute'].includes(noun)
- return many?'Hányan vannak? Többen. A die itt többes számot jelez. Egy film például der Film, több film die Filme. A die önmagában ezért még nem bizonyítja, hogy egy nőnemű szóról van szó.':'Mit nevezel meg? '+noun+'. Az előtte lévő '+a+' a magyar „a” vagy „az” szerepét tölti be. Ebből tudod, hogy a szó a '+({der:'hímnemű',die:'nőnemű',das:'semlegesnemű'})[a]+' csoportba tartozik.|Ha egyet említesz, így mondod: '+(a==='die'?'eine':'ein')+' '+noun+'. '+(a==='der'?'Ha azt mondod meg, kit vagy mit látsz, a der helyére den kerül.':'Ha azt mondod meg, kit vagy mit látsz, a '+a+' ugyanígy marad.')
- }
- if(['der','die','das'].includes(t))return lessonsInPlainWords[0][0]
- if(['ein','eine','einen'].includes(t))return lessonsInPlainWords[0][3]
- if(t==='-est'||t==='-et')return lessonsInPlainWords[2][0]
- if(t.startsWith('-ern'))return lessonsInPlainWords[2][2]
- if(t.startsWith('-')||/^(das Verb|das Präsens|der Infinitiv|der Stamm|die Endung|die finite)/.test(t))return lessonsInPlainWords[1][4]
- const result=verbHelp(t)
- if(result)return [result,...contextHints.filter(([r])=>r.test(de)).map(x=>x[1])].join('|')
- return 'Ez egy személy neve. A magyar mondatban is a névvel nevezed meg, kiről van szó. Ha egyetlen emberről mesélsz, az ige ugyanúgy változik, mint az „ő” mellett.|Peter kommt. – Péter jön. Peter und Julia kommen. – Péter és Júlia jönnek. Két embernél már az „ők” alak kell.'
+ return render(title,[...steps,step('Mit vigyél magaddal ebből a példából?', '*'+d+'* – '+meaning)])
 }
-const easyTopics=[
-[
-'Mit mondasz magyarul? Az asztal.|Mi az „az” itt? der (dér).|Tanuld együtt: der Tisch = az asztal.',
-'Ki megy? Én.|Mit mondok? Ich gehe = én megyek.|Ha ő megy, a vége t lesz: er geht.',
-'Ki harap? A kutya.|Kit harap meg? A férfit.',
-'Ki az ott? Egy férfi. → ein Mann|Kit látok? Egy férfit. → einen Mann|A férfi szó marad. Az ein végére kerül az en.',
-'Milyen az asztal? Új.|Egy új asztal → ein neuer Tisch.|Az „új” itt er-re végződik. Az ablaknál es-re.',
-'Mikor utazom? Holnap.|Morgen = holnap. Ez az első hely.|Mi jön utána? fahre = utazom. Az ich = én csak ezután jön.',
-'Mit csinálsz? Dolgozom.|Ich arbeite = dolgozom.|Ezt akkor is mondhatod, ha épp dolgozol, és akkor is, ha a munkádról mesélsz.'
-],[
-'Ki jön? Te.|A kommen végéről vedd le az en-t. Marad komm.|Tedd hozzá az st-t. Du kommst = te jössz.',
-'Kihez beszélsz? Egy baráthoz.|Wo wohnst du? = Hol laksz?|Ha magázod, így kérdezd: Wo wohnen Sie?',
-'Mi van Svájcban? Bázel.|Hány város? Egy. Ezért t a vége.|lieg + t = liegt. Magyarul itt azt jelenti, hogy „van”.',
-'Mit hallasz? Zí.|A wohnt sie azt jelenti, hogy ő lakik.|A wohnen sie azt jelenti, hogy ők laknak. Magázva ugyanígy hangzik.',
-'Mit csinálsz? Jövök.|A szótárban így találod: kommen = jönni.|Ha te mondod magadról: ich komme = jövök.'
-],[
-'Ki dolgozik? Ő.|Az arbeit már t-re végződik.|Tegyél egy e-t a két t közé. arbeit + e + t = dolgozik.',
-'Ki táncol? Te.|A tanz végén z van. Most elég egy t.|tanz + t = tanzt. Te táncolsz.',
-'Mit jelent a wandern? Túrázni.|Csak az n-t vedd le. Marad wander.|Ha te túrázol, tedd hozzá az st-t. Du wanderst.',
-'Ki alszik? Ő.|Nézd a szó közepét: schlafen → schläft.|Az a két pontot kap. Így lesz ä.',
-'Mit mond Hans? Ich komme = én jövök.|Mit mondasz róla? Er kommt = ő jön.|Az én helyére ő kerül. A szó végén e helyett t áll.',
-'Ki beszél? Péter egyedül.|Peter spricht = Péter beszél. Középen i van.|Ha mi beszélünk: wir sprechen. Középen e marad.'
-]]
-function dogSteps(reversed){
- const first=reversed?'a férfi':'a kutya'
- const second=reversed?'a kutyát':'a férfit'
- const a=reversed?'Mann':'Hund', b=reversed?'Hund':'Mann'
- return '<div class="simple"><p><b>Ki harap?</b> '+first+'<br><mark>der</mark> '+a+' = '+first+'</p><p><b>Kit harap meg?</b> '+second+'<br><mark>den</mark> '+b+' = '+second+'</p><p>Nézd a '+b+' előtti kis szót. A <b>den</b> itt azt mutatja, kit harapnak meg.</p><p>Magyarul a szó végén látod: '+(reversed?'kutyá':'férfi')+'<mark>t</mark>.</p></div>'
-}
-function easyPanel(content,title='Miért így van?',de='',hu='',hint=''){
- const dog=/beißt den Mann|Den Hund beißt|Der Mann beißt/i.test(de)||content===lessonsInPlainWords[0][2]
- let steps=''
- if(dog)steps=dogSteps(/Den Hund beißt|Der Mann beißt/i.test(de))
- else{
- const chapter=lessonsInPlainWords.findIndex(group=>group.includes(content))
- let lines=[]
- if(chapter>=0&&!de)lines=easyTopics[chapter][lessonsInPlainWords[chapter].indexOf(content)].split('|')
- else if(/^(der|die|das) \S+$/i.test(de)&&/^a(z)? /.test(hu)){
- const [small,noun]=de.split(' ')
- lines=['Mit jelent a '+noun+'? '+hu.replace(/^az? /,'')+'.','Mi kerül elé? '+small+'. Ez itt a magyar „a” vagy „az”.','Mondd ki együtt: '+de+' = '+hu+'.']
- }else{
- const first=de.split(' ')[0]
- const person={ich:'én',du:'te',wir:'mi',er:'ő',ihr:'ti'}[first.toLowerCase()]
- if(person)lines.push('Kiről van szó? '+first+' = '+person+'.')
- if(de)lines.push(de+' = '+hu)
- const simple=(hint||content).split('|')[0].split(/(?<=[.!?])\s+/)
- lines.push(...simple.slice(0,3))
- }
- steps='<div class="simple">'+lines.map(line=>'<p>'+line.replace(/^([^?]+\?)/,'<b>$1</b>')+'</p>').join('')+'</div>'
- }
- const more=dog?'':'<details><summary>Bővebben</summary>'+content.split('|').map(s=>'<p>'+s+'</p>').join('')+'</details>'
- return '<details class="plain"><summary>'+title+'</summary>'+steps+more+'</details>'
-}
-
-
+return {panel,build,chapter:(n,i)=>render('Magyarázat hétköznapi nyelven',chapters[n][i])}
+})()

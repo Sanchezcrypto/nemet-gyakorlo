@@ -35,6 +35,6 @@ function writingTasks(){
  return [...tasks.values()]
 }
 function writtenParts(row){
- const sounds=row[2].replace('ő fíruntcvancih','ő fíruntcvancih').replace('manh mál','manh mál').split(' ')
+ const sounds=row[2].replace('nort','ő fíruntcvancih').replace('manh mál','manh mál').split(' ')
  return '<div class="parts">'+row[0].split(' ').map((word,i)=>'<div><b>'+word+'</b><span>'+row[5][i]+'</span><em>'+sounds[i]+'</em></div>').join('')+'</div>'
 }
