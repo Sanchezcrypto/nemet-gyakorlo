@@ -59,9 +59,9 @@ function guide(){
  body+='<div class="wide">'+grid(f.map((s,j)=>[j?people[j-1].split('|')[1]:'Eredeti szó',...s.split(' ')]))+'</div>'
  }
  if(n===2&&i===3)body+=grid(rulesForChange())
- body+='<div class="actions"><button onclick="selectLesson('+unit+')">Kártyák</button><button class="primary" onclick="'+(n===1?'focusedPractice('+i+')':'selectLesson('+unit+');mode=2;begin()')+'">Nyelvtani gyakorlás</button></div></details>'
+ body+='<div class="actions"><button onclick="hub(0,'+(n+1)+','+unit+');launchDE(0)">Szókártyák</button><button class="primary" onclick="'+(n===1?'focusedPractice('+i+')':'hub(0,'+(n+1)+','+unit+');launchDE(6)')+'">Nyelvtani választás</button></div></details>'
  })
- return body+'<button onclick="page=1;draw()">A fejezet szótára</button>'
+ return body+'<button onclick="hub(1)">A fejezet szótára</button>'
 }
 function rulesForChange(){
  const rows=[['Eredeti szó','Te','Ő']]
@@ -327,7 +327,7 @@ ___ du?|Skypst|Skypt|Skypen|Tegezve -st a vége.|Skype-olsz/te|szkájpszt/dú|Sz
 ___ Sie?|Skypen|Skypt|Skypst|Magázva -en a vége.|Skype-ol/Ön|szkájpen/zí|Szokott Skype-olni?`
 tasks[1].push(...translationPractice.split('\n'))
 function focusedPractice(i){
- selectLesson(1)
+ hub(0,2);act=6;reverse=false
  mode=2
  const ranges=[[0,3],[27,48],[3,27],[48,58],[0,58]]
  const [start,end]=ranges[i]

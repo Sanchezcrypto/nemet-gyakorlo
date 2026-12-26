@@ -1,9 +1,9 @@
 const isPhrase=x=>/\s/.test(x[0].replace(/^(der|die|das) /i,'').trim())
 let extraHistory=JSON.parse(localStorage['szolam-more']||'{}')
 const unitNames=['','Német alapok','Jelen idő','Különleges igék',...Object.values(extra).map(t=>t.name)]
-const acts=['Szókártyák','Mondatkártyák','Szavak írása','Mondatok írása','Mondatépítés','Beszédgyakorlás','Miért?','Nyelvtani szabályok','Vegyes gyakorlás','Lépésről lépésre']
+const acts=['Szókártyák','Mondatkártyák','Szavak írása','Mondatok írása','Mondatépítés','Beszédgyakorlás','Nyelvtani választás','Nyelvtani szabályok','Vegyes gyakorlás','Lépésről lépésre']
 let unit=Number(localStorage.deChapter)||Math.min(3,lesson+1),act,deck,current,backwards,score,maxCount,tokens,chosen
-const buttonDE=(s,c,k='')=>'<button class="'+k+'" onclick="'+c+'">'+s+'</button>',meter=(v)=>'<div class="bar"><div style="width:'+v+'%"></div></div>',homeDE=()=>'<div class="row">'+buttonDE('Leckék és feladatok','hub()')+'<b>'+unit+'. '+unitNames[unit]+'</b></div>'
+const buttonDE=(s,c,k='')=>'<button class="'+k+'" onclick="'+c+'">'+s+'</button>',meter=(v)=>'<div class="bar"><div style="width:'+v+'%"></div></div>',homeDE=()=>'<div class="row">'+buttonDE('Vissza a feladatokhoz','hub()')+'<b>'+unit+'. '+unitNames[unit]+'</b></div>'
 const shuffleDE=a=>a.map(v=>[Math.random(),v]).sort((a,b)=>a[0]-b[0]).map(t=>t[1])
 function tasksDE(m,r=false){
 if(m===8)return [0,1,2,3,4,5].flatMap(j=>tasksDE(j)).map(z=>({...z,old:false,k:'mix'+unit+z.k}))
@@ -11,18 +11,14 @@ let old=unit<4,base=old?m===6?rules:m===2||m===3?writingTasks():words:m===0||m==
 let prefix=old&&[0,1,2,3,6].includes(m)?m===6?'2-de':m>=2?'1-de':r?'0-hu':'0-de':'u'+unit+'-'+m+'-'+Number(r)+'-'
 return base.filter(x=>!old||m===6||isPhrase(x)===![0,2].includes(m)).map(([d,h])=>({d,h,k:prefix+d,m,old:prefix[0]!=='u'}))}
 function hub(t=0,u=unit,sub){
-unit=u;localStorage.deChapter=u;category='';page=t
+review.cancel();unit=u;localStorage.deChapter=u;category='';page=t
 if(unit<4){lesson=sub??(u===3?Math.max(lesson,2):u-1);localStorage.selectedLesson=lesson;loadLesson()}
 nav.innerHTML=['Gyakorlás','Szótár','Haladás','Tananyag'].map((s,i)=>buttonDE(s,'hub('+i+')',t===i?'active':'')).join('')
 let left='<aside><h3>Leckeválasztó</h3>'+unitNames.map((s,i)=>i?buttonDE('<b class="num">'+i+'</b>'+s,'hub('+t+','+i+')',i===unit?'active':''):'').join('')+'</aside>'
-let html='<div class="hero">'+unit+'. lecke · Német<h1>'+unitNames[unit]+'</h1></div>'
+let html='<select class="lessonPicker" aria-label="Lecke kiválasztása" onchange="hub('+t+',Number(this.value))">'+unitNames.map((s,i)=>i?'<option value="'+i+'" '+(i===unit?'selected':'')+'>'+i+'. '+s+'</option>':'').join('')+'</select><div class="hero">'+unit+'. lecke · Német<h1>'+unitNames[unit]+'</h1></div>'
 if(unit===3&&[0,2].includes(t))html+='<div class="tabs">'+titles.slice(2).map((s,i)=>buttonDE(s,'hub('+t+',3,'+(i+2)+')',lesson===i+2?'active':'')).join('')+'</div>'
 if(t===0||t===2){
-html+=(t===2?'<h3>Haladásom</h3><p>Ismétlés 1, 3, 7, 14, 30 és 60 nap múlva. A kártyák két iránya külön számít.</p>':'<h3>Válassz feladatot</h3>')+'<div class="grid">'+acts.map((s,i)=>{
-if(i===9)return drill.tile();if(i===7)return buttonDE(icon(8)+s+'<p><small>Magyarázat és példák</small></p>','hub(3)','tile');let a=tasksDE(i);if(i<2)a.push(...tasksDE(i,true));if(!a.length)return ''
-let stats=a.map(z=>(z.old?historyMap:extraHistory)[z.k]),c=stats.filter(z=>z?.level||z?.completed).length,v=Math.round(100*c/a.length),due=stats.filter(z=>z?.due<=Date.now()).length
-return buttonDE(icon(i+1)+s+meter(v)+'<div class="row"><small>'+c+' / '+a.length+(due?' · '+due+' ismétlés':'')+'</small><small>'+v+'%</small></div>','launchDE('+i+')','tile')
-}).join('')+'</div>'
+html+=courseDE(t===2)
 }else if(t===3)html+='<div class="panel">'+buttonDE('Vissza a feladatokhoz','hub()')+(u<4?guide():'<h3>'+unitNames[u]+'</h3><p>'+extra[u].hint+'</p><p>'+extra[u].note+'</p>'+buttonDE('Gyakorlom a szabályt','launchDE(6)','primary')+'<h3>Példamondatok</h3>'+extra[u].sentences.map(([d,h,j])=>'<div class="entry">'+d.split(' ').map((w,i)=>i===j?'<b style="color:#5141bf">'+w+'</b>':w).join(' ')+'<br>'+h+'</div>').join(''))+'</div>'
 else html+='<div class="panel"><input style="width:100%" placeholder="Keresés magyarul vagy németül" oninput="lookupDE(this.value)"><div id="entries"></div></div>'
 app.innerHTML='<div class="layout">'+left+'<section>'+html+'</section></div>'
@@ -31,17 +27,17 @@ let a=app.querySelector('aside');a.scrollTop=a.querySelector('.active').offsetTo
 function lookupDE(v){if(unit<4){showEntries(v);return}
 document.querySelector('#entries').innerHTML=[...extra[unit].vocab,...extra[unit].sentences].filter(x=>x.join(' ').toLowerCase().includes(v.toLowerCase())).map(x=>'<div class="entry"><b>'+x[0]+'</b><br>'+x[1]+'</div>').join('')||'Nincs találat.'}
 function launchDE(m,r=false,all=false){
-if(m===7)return hub(3);page=0;act=m;backwards=r;scrollTo(0,0)
+if(m===7)return hub(3);localStorage[resumeKey()]=m+','+r;page=0;act=m;backwards=r;scrollTo(0,0)
 if(unit<4&&[0,1,2,3,6].includes(m)){loadLesson();mode=m===6?2:m<2?0:1;category=m===6?'':m%2?'phrase':'word';reverse=r;begin(all);return}
 let pool=shuffleDE(tasksDE(m,r).map(z=>({...z,old:false,k:z.k})))
 deck=pool.filter(z=>all||!(extraHistory[z.k]?.due>Date.now())).sort((a,b)=>(extraHistory[a.k]?.due||Infinity)-(extraHistory[b.k]?.due||Infinity)).slice(0,12)
 score=0;maxCount=deck.length;nextDE()}
 function nextDE(){
 scrollTo(0,0);current=deck.shift()
-let html=homeDE()+'<h3>'+acts[act]+'</h3>'+(act<2?['Németből magyarra','Magyarból németre'].map((s,i)=>buttonDE(s,'launchDE(act,'+!!i+')',backwards===!!i?'active':'')).join(''):'')
-if(!current){app.innerHTML=html+'<article><h2>'+(score?'Kész a kör!':'Nincs esedékes feladat.')+'</h2>'+buttonDE('Következő kör','launchDE(act,backwards)','primary')+buttonDE('Szabad gyakorlás','launchDE(act,backwards,true)')+'</article>';return}
+let html=activityDE(act,backwards,score,maxCount)
+if(!current){app.innerHTML=html+endDE(act,backwards,score);return}
 let {d,h,m}=current
-html+=meter(score/maxCount*100)+'<small>'+score+' / '+maxCount+' kész</small><article><small>'+acts[m]+'</small><h2>'+((m<2&&!backwards)?d:h)+'</h2>'
+html+='<article>'+(act===8?'<small>'+acts[m]+'</small>':'')+'<h2>'+((m<2&&!backwards)?d:h)+'</h2>'
 if(m<2||m===5)html+='<p>'+(m===5||backwards?'Mondd ki németül!':'Mit jelent magyarul?')+'</p>'+buttonDE('Megfordítom','revealDE(null)','primary')
 else{
 if(m===2||m===3)html+='<form onsubmit="event.preventDefault();revealDE(this.elements[0].value)"><input aria-label="Német válasz" placeholder="Német válasz" style="width:100%" autocomplete="off" required><p>'+[...'äöüßÄÖÜ'].map(c=>'<button type="button" onclick="insertLetter(this)">'+c+'</button>').join('')+'</p><button class="primary">Ellenőrzés</button></form>'
@@ -51,8 +47,22 @@ html+='<p>'+buttonDE('Mutasd a megoldást',"revealDE('')")+'</p>'}
 app.innerHTML=html+'</article>';if(m===4)orderDE()}
 function orderDE(){document.querySelector('#order').innerHTML='<div style="min-height:70px;background:#f4f4fc;border-radius:12px;padding:8px">'+chosen.map((i,j)=>buttonDE(tokens[i],'chosen.splice('+j+',1);orderDE()')).join('')+'</div><p>'+tokens.map((s,i)=>chosen.includes(i)?'':buttonDE(s,'chosen.push('+i+');orderDE()')).join('')+'</p>'}
 function revealDE(value){let {d,h,missing}=current,clean=s=>s.trim().replace(/\s+/g,' ').replace(/[.!?]$/,'');let ok=value!==null&&(clean(value)===clean(missing||d)||(!missing&&d.startsWith('Das ')&&clean(value)===clean(d.replace(/^Das /,'Dies '))))
-document.querySelector('article').innerHTML=(value===null?'':ok?'<h3 class="ok">Helyes!</h3>':'<p class="bad">Ezt még gyakoroljuk.</p>'+(value?'A válaszod: '+escapeText(value):''))+'<h2>'+d+'</h2><h3>'+h+'</h3>'+(extra[unit]?'<p>'+extra[unit].hint+'</p><p>'+extra[unit].note+'</p>':'')+(value===null?buttonDE('Még gyakorlom','advanceDE(false)')+buttonDE('Tudtam','advanceDE(true)','primary'):buttonDE('Tovább','advanceDE('+ok+')','primary'))}
-function saveDE(k,ok){let level=ok?Math.min(6,(extraHistory[k]?.level||0)+1):0;extraHistory[k]={level,completed:ok||extraHistory[k]?.completed,due:Date.now()+[0,1,3,7,14,30,60][level]*day};localStorage['szolam-more']=JSON.stringify(extraHistory)}
-function advanceDE(ok){saveDE(current.k,ok);if(!ok&&!current.retry){current.retry=true;deck.splice(3,0,current)}else score++;nextDE()}
+current.skip=value!==null&&(!value||(!ok&&[2,3].includes(current.m)&&shortAttempt(value)))
+if(!ok&&value){
+ const m=current.m
+ rememberMistake(m===4?"order":m===6?"choice":"writing",acts[m],missing?d+" · "+h:h,missing||d,value)
+}
+document.querySelector('article').innerHTML=(value===null?'':ok?'<h3 class="ok">Helyes!</h3>':'<p class="bad">Ezt még gyakoroljuk.</p>'+(value?'A válaszod: '+escapeText(value):''))+'<h2>'+d+'</h2><h3>'+h+'</h3>'+(extra[unit]?'<p>'+extra[unit].hint+'</p><p>'+extra[unit].note+'</p>':'')
+showAdvance(value===null?null:'advanceDE('+ok+')','advanceDE')}
+function saveDE(k,ok,skip=false){extraHistory[k]=review.update(extraHistory[k],ok,skip);localStorage['szolam-more']=JSON.stringify(extraHistory)}
+function advanceDE(ok){saveDE(current.k,ok,current.skip);if(review.active)return review.next();if(!ok&&!current.retry){current.retry=true;deck.splice(3,0,current)}else score++;nextDE()}
 
 
+
+function showAdvance(next,grade){
+ const card=app.querySelector('article')
+ const controls=next ? buttonDE('Tovább',next,'primary')
+   : buttonDE('Még gyakorlom',grade+'(false)')+buttonDE('Tudtam',grade+'(true)','primary')
+ card.insertAdjacentHTML('afterbegin','<div class="advance">'+controls+'</div>')
+ if(card.getBoundingClientRect().top>window.innerHeight*0.4)card.scrollIntoView({block:'start'})
+}

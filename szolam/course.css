@@ -1,0 +1,63 @@
+.lessonPicker{display:none}
+.layout .hero{background:none;color:#5141bf;padding:0;margin:0 0 16px;font-weight:600}
+.layout .hero:after{display:none}
+.layout .hero h1{color:#222341}
+.nextTask{background:#4939b6;color:white;border-radius:20px;padding:20px 24px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.nextTask small{color:#eceaff;font-weight:600}
+.nextTask h2{margin:2px 0;font-size:1.45rem}
+.nextTask .primary{background:white;color:#392aa1;min-width:120px;border:0}
+.taskGroup{margin:26px 0}
+.taskGroup h2{font-size:1.18rem;margin:0 0 9px}
+.taskGroup>div{background:white;border:1px solid #dedff1;border-radius:18px}
+.taskItem{display:grid;grid-template-columns:42px minmax(0,1fr) 165px;gap:14px;align-items:center;padding:17px 18px;font-weight:400;text-align:left;width:100%;margin:0;border:none;border-radius:0;background:transparent}
+.taskItem:first-child{border-radius:18px 18px 0 0}
+.taskItem:last-child{border-radius:0 0 18px 18px}
+.taskItem+.taskItem{border-top:1px solid #e8e7f6}
+button.taskItem:hover,.directionList button:hover{background:#f8f7ff;box-shadow:none}
+.taskIcon svg{display:block;width:40px;height:40px;padding:9px;border-radius:12px;color:#5642c6;background:#efedff}
+.taskGroup:nth-of-type(even) .taskIcon svg{background:#e2f6f1;color:#087364}
+.taskCopy small,.due,.taskProgress b{display:block}
+.taskCopy small{margin-top:3px;line-height:1.4}
+.taskCopy b{font-size:1.06rem}
+.taskStat{font-size:.875rem;color:#5241b7;font-weight:600}
+.progressLine{display:flex;align-items:center;justify-content:space-between;color:#48486c;gap:6px;font-size:.875rem;font-weight:500;flex-wrap:wrap}
+.due{color:#096d65;margin-top:5px;font-weight:500}
+.directionList,.taskProgress{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.directionList{grid-column:2/-1}
+.taskItem:has(.directionList) .taskCopy{grid-column:2/-1}
+.directionList button{text-align:left;margin:0;padding:12px}
+.directionList b{display:block;color:#4939b6;margin-bottom:6px}
+.reviewTile{width:100%;margin:0}
+.taskBack{margin-bottom:14px}
+.taskProgress{margin:14px 0;gap:20px}
+.taskProgress small{color:#525370}
+.taskProgress .bar{background:#dddef0}
+.taskProgress>div+div .bar div{background:#138475}
+.quickWrite{text-align:right}
+.quickWrite button{color:#4836ac}
+@media(max-width:850px){
+.layout aside{display:none}
+.lessonPicker{display:block;width:100%;margin:0 0 14px}
+.layout .hero{display:none}
+header{gap:6px;padding:10px 12px}
+header nav{order:4;justify-content:space-between;width:100%}
+header nav button{padding:7px 8px}
+header .reset{margin-left:auto}
+}
+@media(max-width:580px){
+.taskItem{grid-template-columns:36px minmax(0,1fr);padding:14px;gap:10px;align-items:start}
+.taskIcon svg{width:36px;height:36px}
+.taskStat{grid-column:2}
+.directionList{grid-column:1/-1;gap:8px}
+.directionList button{padding:10px;font-size:.94rem}
+.directionList .progressLine span+span{display:none}
+.nextTask{padding:16px}
+.nextTask .primary{width:100%;margin:0}
+.taskGroup{margin:20px 0}
+.taskProgress{gap:12px}
+.taskProgress small{font-size:.875rem}
+.taskBack small{width:100%}
+header>span{display:none}
+header nav{gap:0}
+header nav button{padding:7px 5px}
+}

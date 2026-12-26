@@ -15,32 +15,41 @@ function begin(all=false){
  answer=null
  draw()
 }
-function recordResult(ok){
+function recordResult(ok,skip=false){
  const k=id(queue[0])
- const level=ok?Math.min((historyMap[k]?.level||0)+1,6):0
- historyMap[k]={level,completed:ok||Boolean(historyMap[k]?.completed||historyMap[k]?.level),due:Date.now()+[0,1,3,7,14,30,60][level]*day}
+ historyMap[k]=review.update(historyMap[k],ok,skip)
  try{localStorage.setItem(key,JSON.stringify(historyMap))}catch{document.querySelector('#save').textContent='A böngésző nem engedi a mentést.'}
 }
 function saveResult(ok){
  if(mode===0||answer===null)recordResult(ok)
+ if(review.active)return review.next()
  const item=queue.shift()
  if(!ok)queue.splice(Math.min(3,queue.length),0,item)
  else done++
  answer=null
  draw()
+ scrollTo(0,0)
 }
-function check(v){
+function check(v,revealed=false){
+ if(answer!==null)return
  const item=queue[0]
  const clean=x=>x.trim().toLowerCase().replace(/[.!?]/g,'').replace(/\s+/g,' ')
  answer=mode===1?acceptWriting(v,item):clean(v)===clean(item[1])
 
- recordResult(answer)
+ if(!answer&&!revealed){
+  if(mode===1){
+   const blank=blanks[item[0]]
+   rememberMistake("writing",titles[lesson],blank?blank.slice(0,2).join(" "):writingPrompt(item),item[0],v)
+  }else rememberMistake("choice",titles[lesson],item[0],item[1],v)
+ }
+ recordResult(answer,revealed||(!answer&&mode===1&&shortAttempt(v)))
  draw(v)
 }
 function practicePool(){
  const all=mode===2?rules:mode===1?writingTasks():words; return category&&mode!==2?all.filter(x=>isPhrase(x)===(category==='phrase')):all
 }
 function resetProgress(){
+ for(const k of Object.keys(localStorage))if(k.startsWith('szolam-last-'))localStorage.removeItem(k)
  for(let n=1;n<=titles.length;n++)localStorage.removeItem("szolam-"+n)
  historyMap={}
  localStorage.removeItem('szolam-more');extraHistory={};
@@ -49,40 +58,21 @@ function resetProgress(){
  hub()
 }
 window.addEventListener("storage",event=>{
+ if(event.key==="szolam-more")extraHistory=JSON.parse(event.newValue||"{}")
  if(event.key===key){
  historyMap=JSON.parse(localStorage.getItem(key)||"{}")
- begin()
+ if(!review.active)begin()
  }
 })
 function draw(submitted=null){
  nav.innerHTML=['Gyakorlás','Szótár','Haladás','Tananyag'].map((name,i)=>`<button class="${i===page?'active':''}" onclick="hub(${i})">${name}</button>`).join('')
  if(page===3){app.innerHTML=guide();return}
  if(page===1){glossary();return}
- let head='<button onclick="hub()">Leckék és feladatok</button>'
- if(page===2){
- let items=Object.values(historyMap)
- app.innerHTML=head+`<h1>Haladásom</h1><article><h2>${items.length}</h2>kipróbált feladat vagy kártyairány<p>${items.filter(x=>x.level>=3).length} már háromszor egymás után sikerült.</p>${['Németből magyarra','Magyarból németre','Írás','Nyelvtan'].map((name,i)=>{
- const prefix=['0-de','0-hu','1-de','2-de'][i]
- let keys=Object.keys(historyMap).filter(k=>k.startsWith(prefix))
- return `<p class="row"><b>${name}</b>${keys.filter(k=>historyMap[k].due<=Date.now()).length} ismétlendő<button onclick="page=0;mode=${[0,0,1,2][i]};reverse=${i===1};begin()">Gyakorlás</button></p>`
- }).join('')}</article><h3>Mikor ismételj?</h3>Ha elakadsz, ugyanabban a körben újra próbálhatod. Siker után 1, 3, 7, 14, 30, majd 60 nap múlva tér vissza a feladat. Az új kártyák előtt az esedékeseket kapod.<details><summary>Miért így gyakorlunk?</summary><p>Először próbáld felidézni a választ. Ha tévedsz, nézd meg a javítást, majd próbáld újra. A szabályt mondd el saját szavaiddal is. Az időközök gyakorlati beállítások.</p><a href="https://doi.org/10.1111/lang.12479">Időben elosztott nyelvtanulás</a> · <a href="https://doi.org/10.1007/s10648-018-9434-x">Önálló magyarázat</a></details>`
- return
- }
- let html=head+'<h1>'+titles[lesson].replace(/^\S+ /,'')+'</h1><div class="row"><div class="tabs">'+modes.map((n,i)=>`<button class="${mode===i?'active':''}" onclick="category='';mode=${i};begin()">${n}</button>`).join('')+'</div>'+(mode===0?`<select aria-label="Kártyák iránya" onchange="reverse=this.selectedIndex===1;begin()"><option>Németből magyarra</option><option ${reverse?'selected':''}>Magyarból németre</option></select>`:'')+'</div>'
- if(mode===1){
- const total=practicePool().length
- html+=`<p class="hint">Összesen ${total} írásfeladat. Először az új és ismétlendő feladatokat kapod. Bármikor megállhatsz, a kész válaszokat megjegyzem.</p>`
- }
- const pool=practicePool()
- const completed=pool.filter(x=>historyMap[id(x)]?.completed||historyMap[id(x)]?.level).length
- html+=`<p class="row"><b>Már sikerült</b><span>${completed} / ${pool.length}</span></p>`
- if(!queue.length){
- app.innerHTML=html+`<article><h2>${limit?'Kész a kör!':'Most nincs esedékes feladat.'}</h2><p>${limit?done+' sikeres válasz.':''}</p><div class="actions"><button class="primary" onclick="begin()">Esedékes és új feladatok</button><button onclick="begin(true)">${mode===1?"Az összes írásfeladat újra":"Vegyes gyakorlás"}</button></div></article>`
- return
- }
+ let html=activityDE(act,reverse,done,limit)
+ if(!queue.length){app.innerHTML=html+endDE(act,reverse,done);return}
  const x=queue[0], grammar=mode===2, hidden=mode===1||(!mode&&reverse)
  const [de,hu,pron]=grammar?x.slice(5):x
- html+=`<div class="row"><small>${mode===0?'Szókártyák':mode===1?'Helyesírás':'Nyelvtan'}</small><small>${done} / ${limit} kész</small></div><div class="bar"><div style="width:${100*done/limit}%"></div></div><article aria-live="polite">`
+ html+='<article aria-live="polite">'
  if(mode===1&&done>0&&done%8===0&&answer===null)html+=`<p class="hint">Már ${done} feladat sikerült. Folytathatod itt, vagy tarthatsz egy kis szünetet.</p>`
  const blank=mode===1?blanks[de]:null
  if(!blank)html+=picture(de,hu,answer!==null)
@@ -106,15 +96,16 @@ function draw(submitted=null){
  </details></form>`
  }
  if(grammar)html+='<p>Mondd el magadnak, miért ezt választod.</p><div class="actions">'+[1,2,3].sort(()=>Math.random()-.5).map(i=>`<button onclick="check(queue[0][${i}])">${x[i]}</button>`).join('')+'</div>'
- if(mode)html+='<p><button onclick="const typed=document.getElementById(&quot;translation&quot;)?.value;if(typed?.trim()){check(typed)}else{answer=false;recordResult(false);draw(null)}">Mutasd a megoldást</button></p>'
+ if(mode)html+='<p><button onclick="const typed=document.getElementById(&quot;translation&quot;)?.value;if(typed?.trim()){check(typed,true)}else{answer=false;recordResult(false,true);draw(null)}">Mutasd a megoldást</button></p>'
  }else{
  const submittedText=mode===1&&submitted!==null&&answer===false
  const correction=submittedText?`<div class="typed"><b>Te ezt írtad</b><div>${escapeText(submitted)}</div><b>Helyes válasz</b><div>${escapeText(de)}</div></div>`:""
  const personBox=mode===1?(personFeedback(x,submitted)||(answer?"":pronounComparison(submitted||"",x))):""
  const comparisonBox=mode&&answer===false&&submitted!==null?comparison(submitted,x,grammar):""
- html+=`<div class="feedback">${mode?answer?'Helyes!':'Ezt még gyakoroljuk.':''}${correction}${mode===1?writingHelp(x,submitted,answer):""}${personBox}${comparisonBox}${personBox&&subjectInfo(x)?"<h3>Az egyik példa szavanként</h3>":submittedText&&!blank?"":`<h3>${blank?blank[1].replace("___",de):de}</h3>`}${blank?blank[0]:hu}${mode===1&&x[5]?writtenParts(x):(lesson||(!grammar&&firstWords.indexOf(x)>=translations.length))?extraParts(x,grammar):breakdown(x,grammar)}${why.panel(de,hu)}</div><div class="actions">${mode?`<button class="primary" onclick="saveResult(answer)">Tovább</button>`:'<button onclick="saveResult(false)">Még gyakorlom</button><button class="primary" onclick="saveResult(true)">Tudtam</button>'}</div>`
+ html+=`<div class="feedback">${mode?answer?'Helyes!':'Ezt még gyakoroljuk.':''}${genderGuide(blank?blank[1].replace("___",de):de)}${correction}${mode===1?writingHelp(x,submitted,answer):""}${personBox}${comparisonBox}${personBox&&subjectInfo(x)?"<h3>Az egyik példa szavanként</h3>":submittedText&&!blank?"":`<h3>${blank?blank[1].replace("___",de):de}</h3>`}${blank?blank[0]:hu}${mode===1&&x[5]?writtenParts(x):(lesson||(!grammar&&firstWords.indexOf(x)>=translations.length))?extraParts(x,grammar):breakdown(x,grammar)}${why.panel(de,hu)}</div>`
  }
  app.innerHTML=html+'</article>'
+ if(answer!==null)showAdvance(mode?'saveResult(answer)':null,'saveResult')
 }
 function insertLetter(button){
  const input=button.form.elements[0]
