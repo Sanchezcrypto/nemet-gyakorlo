@@ -264,7 +264,7 @@ const practiceData=[
  [
   "6",
   "Hogyan kérjek udvariasan?",
-  "Magázáskor mondd ki a Sie névmást az ige után.",
+  "Magázáskor a Sie névmás az ige után áll.",
   "Warte~Egy embert tegezel.",
   "Warten Sie~Magázol, ezért a Sie is kell.",
   "# bitte hier!=Várj itt, kérlek!",

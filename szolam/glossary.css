@@ -1,0 +1,22 @@
+.lex input{width:100%;margin-top:10px}
+.lex details{background:white;border:1px solid #dedff1;border-radius:16px;margin:10px 0;overflow-wrap:anywhere}
+.lex summary{padding:16px;color:#4335a3}
+.lex details[open]>summary{background:#ebe9ff;border-radius:15px 15px 0 0}
+.lex details>div,.lex details>p{padding:0 14px 12px}
+.lex table{table-layout:fixed;font-size:1rem}
+.lex th,.lex td{white-space:pre-line;text-align:left;vertical-align:top;padding:10px 8px;border-color:#e4e4f2;font-size:inherit}
+.lex th{color:#525172}
+.lex th:nth-child(2):not(:last-child){width:40%}
+.lex td:first-child:not([colspan]){font-weight:600}
+.lex td:nth-child(3){color:#514293}
+.lex mark{background:#ffde5c;border-radius:3px;font-weight:bold}
+.lex tr:last-child td{border-bottom:none}
+.lex tbody tr:hover{background:#f6f5ff}
+.lex [hidden]{display:none}
+.lex .row button{font-size:.875rem;padding:8px 12px}
+@media(max-width:600px){
+ .lex details>div{padding:0 4px 8px}
+ .lex h3{padding:0 8px}
+ .lex td,.lex th{padding:9px 4px;font-size:.9rem}
+ .lex input{padding:10px}
+}

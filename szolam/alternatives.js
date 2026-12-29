@@ -1,4 +1,4 @@
-const {acceptWriting,writingHelp,writingPrompt,alternatives}=(()=>{
+const {acceptWriting,writingHelp,writingPrompt,alternatives,matchWriting}=(()=>{
 const hints={
  Ulrike:'Női név · U… (ulríke)',Pia:'Női név · P… (pía)',Siemens:'Cégnév · S… (zímensz)',Maier:'Családnév · M… (máj­er, ai-val)', 'Jonas Berg':'A színész neve (jónász berk)','Hans Weber':'A műsorvezető neve (hansz véber)',
  nicht:'nem · amikor tagadod, hogy valamit csinálsz',sein:'lenni (a szótári alak)', ist:'ő van · csak az igét írd le (mindhárom nemnél azonos)',gearbeitet:'dolgoztam · mi hiányzik? Ich habe ___ .',Ihre:'Az Ön anyja · ___ Mutter (magázva)', 'alt / alten':'idős / idős embereknek · írd be mindkét hiányzó szót sorrendben! Er ist ___. Ich helfe ___ Leuten.',
@@ -245,4 +245,4 @@ function writingHelp(row,v,ok){
  return success+(ok&&v?spellingNote(v,forms):'')+show+tipHtml+(ok&&v&&norm(v)!==norm(row[0])?'<p><b>A könyv példája szavanként</b></p>':'')
 }
 
-return {acceptWriting,writingHelp,writingPrompt,alternatives}})();
+return {acceptWriting,writingHelp,writingPrompt,alternatives,matchWriting}})();

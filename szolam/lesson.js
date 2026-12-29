@@ -1,4 +1,4 @@
-let words = `der Tisch|az asztal|dér tis|A névelőt is mondd ki. Ha látod az asztalt, így változik: den Tisch.|table
+let words = `der Tisch|az asztal|dér tis|A névelőt is jegyezd meg. Ha látod az asztalt, így változik: den Tisch.|table
 die Tür|az ajtó|dí tűr|Az „ajtó” előtt a die áll. Egy új ajtó: eine neue Tür.|🚪
 das Fenster|az ablak|dasz fenszter|A „das” is azt jelenti itt, hogy „az”. Tanuld együtt a két szót.|🪟
 der Hund|a kutya|dér hunt|Ha ő harap, der Hund. Ha őt harapják meg, den Hund.|🐕

@@ -73,17 +73,16 @@ function draw(submitted=null){
  const x=queue[0], grammar=mode===2, hidden=mode===1||(!mode&&reverse)
  const [de,hu,pron]=grammar?x.slice(5):x
  html+='<article aria-live="polite">'
- if(mode===1&&done>0&&done%8===0&&answer===null)html+=`<p class="hint">Már ${done} feladat sikerült. Folytathatod itt, vagy tarthatsz egy kis szünetet.</p>`
  const blank=mode===1?blanks[de]:null
  if(!blank)html+=picture(de,hu,answer!==null)
  if(mode===1&&subjectInfo(x)?.hans&&!writingPrompt(x).includes("férfi"))html+="<p>Hansról beszélsz. Ő férfi.</p>"
  html+=`<h2 style="${grammar?'font-size:30px':''}">${blank?blank[0]:grammar?x[0]:mode===1?writingPrompt(x):hidden?personPrompt(x,hu):de}</h2>`
  if(answer===null){
- if(!mode)html+=`<p class="hint">${reverse?'Mondd ki németül, a névelővel együtt.':'Mit jelent magyarul? Mondd ki, mielőtt megnézed.'}</p><div class="actions"><button class="primary" onclick="answer=true;draw()">Megfordítom</button></div>`
+ if(!mode)html+=`<p class="hint">${reverse?'Idézd fel németül, a névelővel együtt.':'Mit jelent magyarul? Idézd fel, mielőtt megnézed.'}</p><div class="actions"><button class="primary" onclick="answer=true;draw()">Megfordítom</button></div>`
  if(mode===1){
  if(blank)html+=`<h3>${blank[1]}</h3>`
  const instruction=blank?"Csak a hiányzó német szót írd be.":x[5]?"Írd be németül a teljes kifejezést vagy mondatot.":/^(der|die|das) /.test(de)
-   ? 'Írd be németül mindkét szót. Az „a” vagy „az” német megfelelőjét is írd elé.'
+   ? 'Írd be a német szót a névelőjével együtt.'
    : 'Írd be a fenti szöveget németül.'
  html+=`<form onsubmit="event.preventDefault();check(this.elements[0].value)">
  <label for="translation">${instruction}</label>
@@ -95,14 +94,11 @@ function draw(submitted=null){
  <p>Az ä, ö és ü kétpontos magánhangzók. A ß neve eszcett, magyarul „sz” hangot jelöl.</p>
  </details></form>`
  }
- if(grammar)html+='<p>Mondd el magadnak, miért ezt választod.</p><div class="actions">'+[1,2,3].sort(()=>Math.random()-.5).map(i=>`<button onclick="check(queue[0][${i}])">${x[i]}</button>`).join('')+'</div>'
+ if(grammar)html+='<p>Válaszd ki a helyes választ.</p><div class="actions">'+[1,2,3].sort(()=>Math.random()-.5).map(i=>`<button onclick="check(queue[0][${i}])">${x[i]}</button>`).join('')+'</div>'
  if(mode)html+='<p><button onclick="const typed=document.getElementById(&quot;translation&quot;)?.value;if(typed?.trim()){check(typed,true)}else{answer=false;recordResult(false,true);draw(null)}">Mutasd a megoldást</button></p>'
  }else{
- const submittedText=mode===1&&submitted!==null&&answer===false
- const correction=submittedText?`<div class="typed"><b>Te ezt írtad</b><div>${escapeText(submitted)}</div><b>Helyes válasz</b><div>${escapeText(de)}</div></div>`:""
- const personBox=mode===1?(personFeedback(x,submitted)||(answer?"":pronounComparison(submitted||"",x))):""
- const comparisonBox=mode&&answer===false&&submitted!==null?comparison(submitted,x,grammar):""
- html+=`<div class="feedback">${mode?answer?'Helyes!':'Ezt még gyakoroljuk.':''}${genderGuide(blank?blank[1].replace("___",de):de)}${correction}${mode===1?writingHelp(x,submitted,answer):""}${personBox}${comparisonBox}${personBox&&subjectInfo(x)?"<h3>Az egyik példa szavanként</h3>":submittedText&&!blank?"":`<h3>${blank?blank[1].replace("___",de):de}</h3>`}${blank?blank[0]:hu}${mode===1&&x[5]?writtenParts(x):(lesson||(!grammar&&firstWords.indexOf(x)>=translations.length))?extraParts(x,grammar):breakdown(x,grammar)}${why.panel(de,hu)}</div>`
+ const parts=!blank&&de.includes(' ')?(mode===1&&x[5]?writtenParts(x):(lesson||(!grammar&&firstWords.indexOf(x)>=translations.length))?extraParts(x,grammar):breakdown(x,grammar)):''
+ html+=shortFeedback({de,hu,pron,row:x,grammar,blank,v:submitted,ok:answer,card:!mode,parts})
  }
  app.innerHTML=html+'</article>'
  if(answer!==null)showAdvance(mode?'saveResult(answer)':null,'saveResult')

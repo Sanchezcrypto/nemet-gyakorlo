@@ -15,3 +15,12 @@ article > .advance button.primary{min-width:104px}
 .gender-guide{display:flex;flex-wrap:wrap;justify-content:center;gap:.4rem;margin:.6rem auto}
 .gender-line{padding:.38rem .72rem;background:white;color:#192550;border:1px solid #cbc8fc;border-radius:.7rem;font-size:1rem;line-height:1.45}
 .gender-line b{color:#4636ae}
+.drill .drillSound{font-size:1.04rem;line-height:1.5;color:#41378a;font-weight:500;overflow-wrap:anywhere;margin:3px 0 10px}
+.drillSound span{font-size:.875rem;font-weight:400;color:#595775;margin-right:5px}
+.drill .dprompt{margin-bottom:4px}
+.dprompt+.drillSound{margin-bottom:18px}
+.drill .optionSound{display:block;color:#5443ad;font-size:1rem;font-weight:400;margin-top:3px}
+.drill #danswer>button span[lang=de]{font-size:1.12rem}
+.drill .dcorrect .drillSound{color:#106552}
+.answerBrief{overflow-wrap:anywhere;line-height:1.55}.answerBrief h2{margin:8px 0}.answerBrief mark{color:#145c50;background:#d7f4ed;padding:0 4px;border-radius:6px}.answerBrief .drillSound{color:#4d419c;margin-bottom:8px}.answerBrief p,.dcorrect p{max-width:48ch;margin:12px auto 4px;font-size:1.06rem}.answerBrief details{border-top:1px solid #e3e1f3;padding-top:12px}.reviewGrid .bar{margin-bottom:16px}
+.drill article:has(.dcorrect) .drillQuestion{display:none}

@@ -4,15 +4,16 @@ const descriptions=[
  'Írd be németül a magyar szó megfelelőjét. Főnévnél figyelj a névelőre.',
  'Fordítsd le a kifejezést vagy a mondatot németre.',
  'Koppints a szavakra a helyes sorrendben.',
- 'Mondd ki hangosan a választ, majd ellenőrizd magad.',
+ null,
  'Válaszd ki a helyes alakot, majd olvasd el a magyarázatot.',
  'Olvasd el a szabályokat és a példamondatokat.',
- 'Kártyák, írás, mondatépítés és beszéd egy körben.',
- 'Nézd meg a két példát, majd válassz, írj vagy mondd ki a választ.'
+ 'Kártyák, írás és mondatépítés egy körben.',
+ 'Nézd meg a két példát, majd válaszd ki vagy írd be a hiányzó részt.',
+ 'Gyakorold tovább a lecke nyelvtanát új mondatpárokkal.'
 ]
 const directions=['Németből magyarra','Magyarból németre']
 const sectionsDE=[
- ['Írd le!',[2,3]],['Kártyák',[0,1]],['Nyelvtan',[7,9,6]],['Mondatalkotás',[4,5]],['Összefoglalás',[8]]
+ ['Írd le!',[2,3]],['Kártyák',[0,1]],['Nyelvtan',[7,9,10,6]],['Mondatalkotás',[4]],['Összefoglalás',[8]]
 ]
 function progressDE(m,r=false){
  const tasks=tasksDE(m,r),result=tasks.map(z=>(z.old?historyMap:extraHistory)[z.k])
@@ -25,13 +26,15 @@ function progressLine({n,total,due},label=''){
 function lessonTitle(){return unit===3?titles[lesson]:unit+'. lecke · '+unitNames[unit]}
 function resumeKey(){return 'szolam-last-'+unit+'-'+(unit===3?lesson:0)}
 function courseDE(statsOnly){
- const stats=acts.map((_,m)=>m===7||m===9?null:progressDE(m))
+ const stats=acts.map((_,m)=>m===7||m>=9?null:progressDE(m))
  const [n,total]=drill.stats()
  stats[9]={n,total}
+ const [plus,all]=drill.stats(true)
+ stats[10]={n:plus,total:all}
  const card=(m)=>{
   if(m===7&&statsOnly||m!==7&&!stats[m].total)return ''
-  const head='<span class="taskIcon">'+(m===9?icon(0):icon(m+1))+'</span><span class="taskCopy"><b>'+acts[m]+'</b>'+(!statsOnly?'<small>'+descriptions[m]+'</small>':'')+'</span>'
-  const command=m===7?'hub(3)':m===9?'drill.menu()':'launchDE('+m+')'
+  const head='<span class="taskIcon">'+(m===9?icon(0):m===10?icon(2):icon(m+1))+'</span><span class="taskCopy"><b>'+acts[m]+'</b>'+(!statsOnly?'<small>'+descriptions[m]+'</small>':'')+'</span>'
+  const command=m===7?'hub(3)':m===9?'drill.menu()':m===10?'drill.menu(-1,true)':'launchDE('+m+')'
   if(m<2)return '<div class="taskItem">'+head+'<div class="directionList">'+directions.map((d,i)=>buttonDE('<b>'+d+'</b>'+progressLine(i?progressDE(m,true):stats[m]),'launchDE('+m+','+!!i+')')).join('')+'</div></div>'
   return buttonDE(head+'<span class="taskStat">'+(m===7?'Tananyag':progressLine(stats[m]))+'</span>',command,'taskItem')
  }
@@ -43,14 +46,14 @@ function courseDE(statsOnly){
  if(statsOnly)lead='<h2>Haladásom ebben a leckében</h2><p>A „sikerült” azt jelenti, hogy legalább egyszer helyesen válaszoltál. Egy ilyen feladat később újra esedékes lehet. A kártyák két irányát és a vegyes gyakorlást külön számoljuk.</p>'
  else{
   const [last,dir]=(localStorage[resumeKey()]||'').split(',')
-  const recent=last===''?null:Number(last)
+  const recent=last===''||last==='5'?null:Number(last)
   const pending=s=>s?.total&&(s.n<s.total||s.due)
   const resume=recent!==null&&pending(progressDE(recent,dir==='true'))
-  const m=resume?recent:[2,3,6,4,5,0,1,8].find(j=>pending(stats[j]))
+  const m=resume?recent:[2,3,6,4,0,1,8].find(j=>pending(stats[j]))
   const r=resume&&dir==='true',s=m===undefined?null:r?progressDE(m,true):stats[m]
-  lead='<div class="nextTask"><div><small>'+(resume?'Itt tartottál':s?'Javasolt feladat':'Ismétlés')+'</small><h2>'+(s?acts[m]+(m<2?' · '+directions[+r]:''):'Okos ismétlés')+'</h2><span>'+(s?s.n+' / '+s.total+' sikerült'+(s.due?' · '+s.due+' most ismételhető':''):'Korábban gyakorolt feladatok az összes leckéből.')+'</span></div>'+buttonDE(s?.n||resume?'Folytatom':'Kezdem',s?'launchDE('+m+','+r+')':'review.menu()','primary')+'</div>'
+  lead='<div class="nextTask"><div><small>'+(resume?'Itt tartottál':s?'Javasolt feladat':'Ismétlés')+'</small><h2>'+(s?acts[m]+(m<2?' · '+directions[+r]:''):'Okos ismétlés')+'</h2><span>'+(s?s.n+' / '+s.total+' sikerült'+(s.due?' · '+s.due+' most ismételhető':''):'A lecke korábbi feladatai.')+'</span></div>'+buttonDE(s?.n||resume?'Folytatom':'Kezdem',s?'launchDE('+m+','+r+')':'review.menu()','primary')+'</div>'
  }
- return lead+blocks+'<section class="taskGroup"><h2>Ismétlés az összes leckéből</h2>'+review.tile()+'</section>'
+ return lead+blocks+'<section class="taskGroup"><h2>Ismétlés ebből a leckéből</h2>'+review.tile()+'</section>'
 }
 function activityDE(m,r,finished,size){
  if(review.active)return review.header()+'<h3>'+acts[m]+'</h3>'
